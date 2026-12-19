@@ -3493,14 +3493,14 @@ var require_util = __commonJS({
         }
         const port = url2.port != null ? url2.port : url2.protocol === "https:" ? 443 : 80;
         let origin = url2.origin != null ? url2.origin : `${url2.protocol || ""}//${url2.hostname || ""}:${port}`;
-        let path9 = url2.path != null ? url2.path : `${url2.pathname || ""}${url2.search || ""}`;
+        let path10 = url2.path != null ? url2.path : `${url2.pathname || ""}${url2.search || ""}`;
         if (origin[origin.length - 1] === "/") {
           origin = origin.slice(0, origin.length - 1);
         }
-        if (path9 && path9[0] !== "/") {
-          path9 = `/${path9}`;
+        if (path10 && path10[0] !== "/") {
+          path10 = `/${path10}`;
         }
-        return new URL(`${origin}${path9}`);
+        return new URL(`${origin}${path10}`);
       }
       if (!isHttpOrHttpsPrefixed(url2.origin || url2.protocol)) {
         throw new InvalidArgumentError("Invalid URL protocol: the URL must start with `http:` or `https:`.");
@@ -3951,39 +3951,39 @@ var require_diagnostics = __commonJS({
       });
       diagnosticsChannel.channel("undici:client:sendHeaders").subscribe((evt) => {
         const {
-          request: { method, path: path9, origin }
+          request: { method, path: path10, origin }
         } = evt;
-        debuglog("sending request to %s %s/%s", method, origin, path9);
+        debuglog("sending request to %s %s/%s", method, origin, path10);
       });
       diagnosticsChannel.channel("undici:request:headers").subscribe((evt) => {
         const {
-          request: { method, path: path9, origin },
+          request: { method, path: path10, origin },
           response: { statusCode }
         } = evt;
         debuglog(
           "received response to %s %s/%s - HTTP %d",
           method,
           origin,
-          path9,
+          path10,
           statusCode
         );
       });
       diagnosticsChannel.channel("undici:request:trailers").subscribe((evt) => {
         const {
-          request: { method, path: path9, origin }
+          request: { method, path: path10, origin }
         } = evt;
-        debuglog("trailers received from %s %s/%s", method, origin, path9);
+        debuglog("trailers received from %s %s/%s", method, origin, path10);
       });
       diagnosticsChannel.channel("undici:request:error").subscribe((evt) => {
         const {
-          request: { method, path: path9, origin },
+          request: { method, path: path10, origin },
           error: error2
         } = evt;
         debuglog(
           "request to %s %s/%s errored - %s",
           method,
           origin,
-          path9,
+          path10,
           error2.message
         );
       });
@@ -4032,9 +4032,9 @@ var require_diagnostics = __commonJS({
         });
         diagnosticsChannel.channel("undici:client:sendHeaders").subscribe((evt) => {
           const {
-            request: { method, path: path9, origin }
+            request: { method, path: path10, origin }
           } = evt;
-          debuglog("sending request to %s %s/%s", method, origin, path9);
+          debuglog("sending request to %s %s/%s", method, origin, path10);
         });
       }
       diagnosticsChannel.channel("undici:websocket:open").subscribe((evt) => {
@@ -4097,7 +4097,7 @@ var require_request = __commonJS({
     var kHandler = /* @__PURE__ */ Symbol("handler");
     var Request = class {
       constructor(origin, {
-        path: path9,
+        path: path10,
         method,
         body: body2,
         headers,
@@ -4112,11 +4112,11 @@ var require_request = __commonJS({
         expectContinue,
         servername
       }, handler2) {
-        if (typeof path9 !== "string") {
+        if (typeof path10 !== "string") {
           throw new InvalidArgumentError("path must be a string");
-        } else if (path9[0] !== "/" && !(path9.startsWith("http://") || path9.startsWith("https://")) && method !== "CONNECT") {
+        } else if (path10[0] !== "/" && !(path10.startsWith("http://") || path10.startsWith("https://")) && method !== "CONNECT") {
           throw new InvalidArgumentError("path must be an absolute URL or start with a slash");
-        } else if (invalidPathRegex.test(path9)) {
+        } else if (invalidPathRegex.test(path10)) {
           throw new InvalidArgumentError("invalid request path");
         }
         if (typeof method !== "string") {
@@ -4182,7 +4182,7 @@ var require_request = __commonJS({
         this.completed = false;
         this.aborted = false;
         this.upgrade = upgrade || null;
-        this.path = query ? buildURL(path9, query) : path9;
+        this.path = query ? buildURL(path10, query) : path10;
         this.origin = origin;
         this.idempotent = idempotent == null ? method === "HEAD" || method === "GET" : idempotent;
         this.blocking = blocking == null ? false : blocking;
@@ -8875,7 +8875,7 @@ var require_client_h1 = __commonJS({
       return method !== "GET" && method !== "HEAD" && method !== "OPTIONS" && method !== "TRACE" && method !== "CONNECT";
     }
     function writeH1(client2, request2) {
-      const { method, path: path9, host, upgrade, blocking, reset } = request2;
+      const { method, path: path10, host, upgrade, blocking, reset } = request2;
       let { body: body2, headers, contentLength: contentLength2 } = request2;
       const expectsPayload = method === "PUT" || method === "POST" || method === "PATCH" || method === "QUERY" || method === "PROPFIND" || method === "PROPPATCH";
       if (util3.isFormDataLike(body2)) {
@@ -8956,7 +8956,7 @@ var require_client_h1 = __commonJS({
       if (blocking) {
         socket[kBlocking] = true;
       }
-      let header = `${method} ${path9} HTTP/1.1\r
+      let header = `${method} ${path10} HTTP/1.1\r
 `;
       if (typeof host === "string") {
         header += `host: ${host}\r
@@ -9485,7 +9485,7 @@ var require_client_h2 = __commonJS({
     }
     function writeH2(client2, request2) {
       const session = client2[kHTTP2Session];
-      const { method, path: path9, host, upgrade, expectContinue, signal, headers: reqHeaders } = request2;
+      const { method, path: path10, host, upgrade, expectContinue, signal, headers: reqHeaders } = request2;
       let { body: body2 } = request2;
       if (upgrade) {
         util3.errorRequest(client2, request2, new Error("Upgrade not supported for H2"));
@@ -9582,7 +9582,7 @@ var require_client_h2 = __commonJS({
         });
         return true;
       }
-      headers[HTTP2_HEADER_PATH] = path9;
+      headers[HTTP2_HEADER_PATH] = path10;
       headers[HTTP2_HEADER_SCHEME] = "https";
       const expectsPayload = method === "PUT" || method === "POST" || method === "PATCH";
       if (body2 && typeof body2.read === "function") {
@@ -9935,9 +9935,9 @@ var require_redirect_handler = __commonJS({
           return this.handler.onHeaders(statusCode, headers, resume, statusText);
         }
         const { origin, pathname, search } = util3.parseURL(new URL(this.location, this.opts.origin && new URL(this.opts.path, this.opts.origin)));
-        const path9 = search ? `${pathname}${search}` : pathname;
+        const path10 = search ? `${pathname}${search}` : pathname;
         this.opts.headers = cleanRequestHeaders(this.opts.headers, statusCode === 303, this.opts.origin !== origin);
-        this.opts.path = path9;
+        this.opts.path = path10;
         this.opts.origin = origin;
         this.opts.maxRedirections = 0;
         this.opts.query = null;
@@ -11176,10 +11176,10 @@ var require_proxy_agent = __commonJS({
         };
         const {
           origin,
-          path: path9 = "/",
+          path: path10 = "/",
           headers = {}
         } = opts;
-        opts.path = origin + path9;
+        opts.path = origin + path10;
         if (!("host" in headers) && !("Host" in headers)) {
           const { host } = new URL2(origin);
           headers.host = host;
@@ -13151,20 +13151,20 @@ var require_mock_utils = __commonJS({
       }
       return true;
     }
-    function safeUrl(path9) {
-      if (typeof path9 !== "string") {
-        return path9;
+    function safeUrl(path10) {
+      if (typeof path10 !== "string") {
+        return path10;
       }
-      const pathSegments = path9.split("?");
+      const pathSegments = path10.split("?");
       if (pathSegments.length !== 2) {
-        return path9;
+        return path10;
       }
       const qp = new URLSearchParams(pathSegments.pop());
       qp.sort();
       return [...pathSegments, qp.toString()].join("?");
     }
-    function matchKey(mockDispatch2, { path: path9, method, body: body2, headers }) {
-      const pathMatch = matchValue(mockDispatch2.path, path9);
+    function matchKey(mockDispatch2, { path: path10, method, body: body2, headers }) {
+      const pathMatch = matchValue(mockDispatch2.path, path10);
       const methodMatch = matchValue(mockDispatch2.method, method);
       const bodyMatch = typeof mockDispatch2.body !== "undefined" ? matchValue(mockDispatch2.body, body2) : true;
       const headersMatch = matchHeaders(mockDispatch2, headers);
@@ -13186,7 +13186,7 @@ var require_mock_utils = __commonJS({
     function getMockDispatch(mockDispatches, key) {
       const basePath = key.query ? buildURL(key.path, key.query) : key.path;
       const resolvedPath = typeof basePath === "string" ? safeUrl(basePath) : basePath;
-      let matchedMockDispatches = mockDispatches.filter(({ consumed }) => !consumed).filter(({ path: path9 }) => matchValue(safeUrl(path9), resolvedPath));
+      let matchedMockDispatches = mockDispatches.filter(({ consumed }) => !consumed).filter(({ path: path10 }) => matchValue(safeUrl(path10), resolvedPath));
       if (matchedMockDispatches.length === 0) {
         throw new MockNotMatchedError(`Mock dispatch not matched for path '${resolvedPath}'`);
       }
@@ -13224,9 +13224,9 @@ var require_mock_utils = __commonJS({
       }
     }
     function buildKey(opts) {
-      const { path: path9, method, body: body2, headers, query } = opts;
+      const { path: path10, method, body: body2, headers, query } = opts;
       return {
-        path: path9,
+        path: path10,
         method,
         body: body2,
         headers,
@@ -13689,10 +13689,10 @@ var require_pending_interceptors_formatter = __commonJS({
       }
       format(pendingInterceptors) {
         const withPrettyHeaders = pendingInterceptors.map(
-          ({ method, path: path9, data: { statusCode }, persist, times, timesInvoked, origin }) => ({
+          ({ method, path: path10, data: { statusCode }, persist, times, timesInvoked, origin }) => ({
             Method: method,
             Origin: origin,
-            Path: path9,
+            Path: path10,
             "Status code": statusCode,
             Persistent: persist ? PERSISTENT : NOT_PERSISTENT,
             Invocations: timesInvoked,
@@ -18571,9 +18571,9 @@ var require_util6 = __commonJS({
         }
       }
     }
-    function validateCookiePath(path9) {
-      for (let i = 0; i < path9.length; ++i) {
-        const code = path9.charCodeAt(i);
+    function validateCookiePath(path10) {
+      for (let i = 0; i < path10.length; ++i) {
+        const code = path10.charCodeAt(i);
         if (code < 32 || // exclude CTLs (0-31)
         code > 126 || // exclude DEL and non-ascii
         code === 59) {
@@ -21493,11 +21493,11 @@ var require_undici = __commonJS({
           if (typeof opts.path !== "string") {
             throw new InvalidArgumentError("invalid opts.path");
           }
-          let path9 = opts.path;
+          let path10 = opts.path;
           if (!opts.path.startsWith("/")) {
-            path9 = `/${path9}`;
+            path10 = `/${path10}`;
           }
-          url2 = new URL(util3.parseOrigin(url2).origin + path9);
+          url2 = new URL(util3.parseOrigin(url2).origin + path10);
         } else {
           if (!opts) {
             opts = typeof url2 === "object" ? url2 : {};
@@ -24105,7 +24105,7 @@ function parse(options) {
   if (!isBinaryRequest) {
     if (options.mediaType.format) {
       headers.accept = headers.accept.split(/,/).map(
-        (format3) => format3.replace(
+        (format4) => format4.replace(
           /application\/vnd(\.\w+)(\.v3)?(\.\w+)?(\+json)?$/,
           `application/vnd$1$2.${options.mediaType.format}`
         )
@@ -24115,8 +24115,8 @@ function parse(options) {
       if (options.mediaType.previews?.length) {
         const previewsFromAcceptHeader = headers.accept.match(/(?<![\w-])[\w-]+(?=-preview)/g) || [];
         headers.accept = previewsFromAcceptHeader.concat(options.mediaType.previews).map((preview) => {
-          const format3 = options.mediaType.format ? `.${options.mediaType.format}` : "+json";
-          return `application/vnd.github.${preview}-preview${format3}`;
+          const format4 = options.mediaType.format ? `.${options.mediaType.format}` : "+json";
+          return `application/vnd.github.${preview}-preview${format4}`;
         }).join(",");
       }
     }
@@ -25278,17 +25278,17 @@ function requestLog(octokit) {
     octokit.log.debug("request", options);
     const start = Date.now();
     const requestOptions = octokit.request.endpoint.parse(options);
-    const path9 = requestOptions.url.replace(options.baseUrl, "");
+    const path10 = requestOptions.url.replace(options.baseUrl, "");
     return request2(options).then((response) => {
       const requestId2 = response.headers["x-github-request-id"];
       octokit.log.info(
-        `${requestOptions.method} ${path9} - ${response.status} with id ${requestId2} in ${Date.now() - start}ms`
+        `${requestOptions.method} ${path10} - ${response.status} with id ${requestId2} in ${Date.now() - start}ms`
       );
       return response;
     }).catch((error2) => {
       const requestId2 = error2.response?.headers["x-github-request-id"] || "UNKNOWN";
       octokit.log.error(
-        `${requestOptions.method} ${path9} - ${error2.status} with id ${requestId2} in ${Date.now() - start}ms`
+        `${requestOptions.method} ${path10} - ${error2.status} with id ${requestId2} in ${Date.now() - start}ms`
       );
       throw error2;
     });
@@ -28729,7 +28729,7 @@ var require_colorize = __commonJS({
   "node_modules/logform/colorize.js"(exports2, module) {
     "use strict";
     var colors = require_safe();
-    var { LEVEL: LEVEL3, MESSAGE: MESSAGE3 } = require_triple_beam();
+    var { LEVEL: LEVEL4, MESSAGE: MESSAGE3 } = require_triple_beam();
     colors.enabled = true;
     var hasSpace = /\s+/;
     var Colorizer = class _Colorizer {
@@ -28785,13 +28785,13 @@ var require_colorize = __commonJS({
        */
       transform(info2, opts) {
         if (opts.all && typeof info2[MESSAGE3] === "string") {
-          info2[MESSAGE3] = this.colorize(info2[LEVEL3], info2.level, info2[MESSAGE3]);
+          info2[MESSAGE3] = this.colorize(info2[LEVEL4], info2.level, info2[MESSAGE3]);
         }
         if (opts.level || opts.all || !opts.message) {
-          info2.level = this.colorize(info2[LEVEL3], info2.level);
+          info2.level = this.colorize(info2[LEVEL4], info2.level);
         }
         if (opts.all || opts.message) {
-          info2.message = this.colorize(info2[LEVEL3], info2.level, info2.message);
+          info2.message = this.colorize(info2[LEVEL4], info2.level, info2.message);
         }
         return info2;
       }
@@ -28817,8 +28817,8 @@ var require_levels = __commonJS({
 var require_align = __commonJS({
   "node_modules/logform/align.js"(exports2, module) {
     "use strict";
-    var format3 = require_format2();
-    module.exports = format3((info2) => {
+    var format4 = require_format2();
+    module.exports = format4((info2) => {
       info2.message = `	${info2.message}`;
       return info2;
     });
@@ -28829,13 +28829,13 @@ var require_align = __commonJS({
 var require_errors2 = __commonJS({
   "node_modules/logform/errors.js"(exports2, module) {
     "use strict";
-    var format3 = require_format2();
-    var { LEVEL: LEVEL3, MESSAGE: MESSAGE3 } = require_triple_beam();
-    module.exports = format3((einfo, { stack, cause }) => {
+    var format4 = require_format2();
+    var { LEVEL: LEVEL4, MESSAGE: MESSAGE3 } = require_triple_beam();
+    module.exports = format4((einfo, { stack, cause }) => {
       if (einfo instanceof Error) {
         const info2 = Object.assign({}, einfo, {
           level: einfo.level,
-          [LEVEL3]: einfo[LEVEL3] || einfo.level,
+          [LEVEL4]: einfo[LEVEL4] || einfo.level,
           message: einfo.message,
           [MESSAGE3]: einfo[MESSAGE3] || einfo.message
         });
@@ -28859,7 +28859,7 @@ var require_errors2 = __commonJS({
 var require_pad_levels = __commonJS({
   "node_modules/logform/pad-levels.js"(exports2, module) {
     "use strict";
-    var { configs, LEVEL: LEVEL3, MESSAGE: MESSAGE3 } = require_triple_beam();
+    var { configs, LEVEL: LEVEL4, MESSAGE: MESSAGE3 } = require_triple_beam();
     var Padder = class _Padder {
       constructor(opts = { levels: configs.npm.levels }) {
         this.paddings = _Padder.paddingForLevels(opts.levels, opts.filler);
@@ -28914,9 +28914,9 @@ var require_pad_levels = __commonJS({
        * @returns {Info} Modified logform info object.
        */
       transform(info2, opts) {
-        info2.message = `${this.paddings[info2[LEVEL3]]}${info2.message}`;
+        info2.message = `${this.paddings[info2[LEVEL4]]}${info2.message}`;
         if (info2[MESSAGE3]) {
-          info2[MESSAGE3] = `${this.paddings[info2[LEVEL3]]}${info2[MESSAGE3]}`;
+          info2[MESSAGE3] = `${this.paddings[info2[LEVEL4]]}${info2[MESSAGE3]}`;
         }
         return info2;
       }
@@ -28967,7 +28967,7 @@ var require_cli2 = __commonJS({
 var require_combine = __commonJS({
   "node_modules/logform/combine.js"(exports2, module) {
     "use strict";
-    var format3 = require_format2();
+    var format4 = require_format2();
     function cascade(formats) {
       if (!formats.every(isValidFormat)) {
         return;
@@ -28994,7 +28994,7 @@ var require_combine = __commonJS({
       return true;
     }
     module.exports = (...formats) => {
-      const combinedFormat = format3(cascade(formats));
+      const combinedFormat = format4(cascade(formats));
       const instance = combinedFormat();
       instance.Format = combinedFormat.Format;
       return instance;
@@ -29603,7 +29603,7 @@ ${originalIndentation}`;
 var require_json = __commonJS({
   "node_modules/logform/json.js"(exports2, module) {
     "use strict";
-    var format3 = require_format2();
+    var format4 = require_format2();
     var { MESSAGE: MESSAGE3 } = require_triple_beam();
     var stringify = require_safe_stable_stringify();
     function replacer(key, value) {
@@ -29611,7 +29611,7 @@ var require_json = __commonJS({
         return value.toString();
       return value;
     }
-    module.exports = format3((info2, opts) => {
+    module.exports = format4((info2, opts) => {
       const jsonStringify = stringify.configure(opts);
       info2[MESSAGE3] = jsonStringify(info2, opts.replacer || replacer, opts.space);
       return info2;
@@ -29623,8 +29623,8 @@ var require_json = __commonJS({
 var require_label = __commonJS({
   "node_modules/logform/label.js"(exports2, module) {
     "use strict";
-    var format3 = require_format2();
-    module.exports = format3((info2, opts) => {
+    var format4 = require_format2();
+    module.exports = format4((info2, opts) => {
       if (opts.message) {
         info2.message = `[${opts.label}] ${info2.message}`;
         return info2;
@@ -29639,10 +29639,10 @@ var require_label = __commonJS({
 var require_logstash = __commonJS({
   "node_modules/logform/logstash.js"(exports2, module) {
     "use strict";
-    var format3 = require_format2();
+    var format4 = require_format2();
     var { MESSAGE: MESSAGE3 } = require_triple_beam();
     var jsonStringify = require_safe_stable_stringify();
-    module.exports = format3((info2) => {
+    module.exports = format4((info2) => {
       const logstash = {};
       if (info2.message) {
         logstash["@message"] = info2.message;
@@ -29663,7 +29663,7 @@ var require_logstash = __commonJS({
 var require_metadata = __commonJS({
   "node_modules/logform/metadata.js"(exports2, module) {
     "use strict";
-    var format3 = require_format2();
+    var format4 = require_format2();
     function fillExcept(info2, fillExceptKeys, metadataKey) {
       const savedKeys = fillExceptKeys.reduce((acc, key) => {
         acc[key] = info2[key];
@@ -29688,7 +29688,7 @@ var require_metadata = __commonJS({
       }, {});
       return info2;
     }
-    module.exports = format3((info2, opts = {}) => {
+    module.exports = format4((info2, opts = {}) => {
       let metadataKey = "metadata";
       if (opts.key) {
         metadataKey = opts.key;
@@ -29832,9 +29832,9 @@ var require_ms = __commonJS({
 var require_ms2 = __commonJS({
   "node_modules/logform/ms.js"(exports2, module) {
     "use strict";
-    var format3 = require_format2();
+    var format4 = require_format2();
     var ms = require_ms();
-    module.exports = format3((info2) => {
+    module.exports = format4((info2) => {
       const curr = +/* @__PURE__ */ new Date();
       exports2.diff = curr - (exports2.prevTime || curr);
       exports2.prevTime = curr;
@@ -29849,11 +29849,11 @@ var require_pretty_print = __commonJS({
   "node_modules/logform/pretty-print.js"(exports2, module) {
     "use strict";
     var inspect2 = __require("util").inspect;
-    var format3 = require_format2();
-    var { LEVEL: LEVEL3, MESSAGE: MESSAGE3, SPLAT } = require_triple_beam();
-    module.exports = format3((info2, opts = {}) => {
+    var format4 = require_format2();
+    var { LEVEL: LEVEL4, MESSAGE: MESSAGE3, SPLAT } = require_triple_beam();
+    module.exports = format4((info2, opts = {}) => {
       const stripped = Object.assign({}, info2);
-      delete stripped[LEVEL3];
+      delete stripped[LEVEL4];
       delete stripped[MESSAGE3];
       delete stripped[SPLAT];
       info2[MESSAGE3] = inspect2(stripped, false, opts.depth || null, opts.colorize);
@@ -29885,10 +29885,10 @@ var require_printf = __commonJS({
 var require_simple = __commonJS({
   "node_modules/logform/simple.js"(exports2, module) {
     "use strict";
-    var format3 = require_format2();
+    var format4 = require_format2();
     var { MESSAGE: MESSAGE3 } = require_triple_beam();
     var jsonStringify = require_safe_stable_stringify();
-    module.exports = format3((info2) => {
+    module.exports = format4((info2) => {
       const stringifiedRest = jsonStringify(Object.assign({}, info2, {
         level: void 0,
         message: void 0,
@@ -30254,7 +30254,7 @@ var require_fecha_umd = __commonJS({
       var setGlobalDateMasks = function(masks) {
         return assign(globalMasks, masks);
       };
-      var format3 = function(dateObj, mask, i18n) {
+      var format4 = function(dateObj, mask, i18n) {
         if (mask === void 0) {
           mask = globalMasks["default"];
         }
@@ -30281,14 +30281,14 @@ var require_fecha_umd = __commonJS({
           return literals.shift();
         });
       };
-      function parse4(dateStr, format4, i18n) {
+      function parse4(dateStr, format5, i18n) {
         if (i18n === void 0) {
           i18n = {};
         }
-        if (typeof format4 !== "string") {
+        if (typeof format5 !== "string") {
           throw new Error("Invalid format in fecha parse");
         }
-        format4 = globalMasks[format4] || format4;
+        format5 = globalMasks[format5] || format5;
         if (dateStr.length > 1e3) {
           return null;
         }
@@ -30306,7 +30306,7 @@ var require_fecha_umd = __commonJS({
         };
         var parseInfo = [];
         var literals = [];
-        var newFormat = format4.replace(literal, function($0, $1) {
+        var newFormat = format5.replace(literal, function($0, $1) {
           literals.push(regexEscape($1));
           return "@@@";
         });
@@ -30375,7 +30375,7 @@ var require_fecha_umd = __commonJS({
         return dateTZ;
       }
       var fecha = {
-        format: format3,
+        format: format4,
         parse: parse4,
         defaultI18n,
         setGlobalDateI18n,
@@ -30383,7 +30383,7 @@ var require_fecha_umd = __commonJS({
       };
       exports3.assign = assign;
       exports3.default = fecha;
-      exports3.format = format3;
+      exports3.format = format4;
       exports3.parse = parse4;
       exports3.defaultI18n = defaultI18n;
       exports3.setGlobalDateI18n = setGlobalDateI18n;
@@ -30398,8 +30398,8 @@ var require_timestamp = __commonJS({
   "node_modules/logform/timestamp.js"(exports2, module) {
     "use strict";
     var fecha = require_fecha_umd();
-    var format3 = require_format2();
-    module.exports = format3((info2, opts = {}) => {
+    var format4 = require_format2();
+    module.exports = format4((info2, opts = {}) => {
       if (opts.format) {
         info2.timestamp = typeof opts.format === "function" ? opts.format() : fecha.format(/* @__PURE__ */ new Date(), opts.format);
       }
@@ -30419,9 +30419,9 @@ var require_uncolorize = __commonJS({
   "node_modules/logform/uncolorize.js"(exports2, module) {
     "use strict";
     var colors = require_safe();
-    var format3 = require_format2();
+    var format4 = require_format2();
     var { MESSAGE: MESSAGE3 } = require_triple_beam();
-    module.exports = format3((info2, opts) => {
+    module.exports = format4((info2, opts) => {
       if (opts.level !== false) {
         info2.level = colors.strip(info2.level);
       }
@@ -30440,10 +30440,10 @@ var require_uncolorize = __commonJS({
 var require_logform = __commonJS({
   "node_modules/logform/index.js"(exports2) {
     "use strict";
-    var format3 = exports2.format = require_format2();
+    var format4 = exports2.format = require_format2();
     exports2.levels = require_levels();
     function exposeFormat(name, requireFormat) {
-      Object.defineProperty(format3, name, {
+      Object.defineProperty(format4, name, {
         get() {
           return requireFormat();
         },
@@ -30508,17 +30508,17 @@ var require_logform = __commonJS({
 var require_common = __commonJS({
   "node_modules/winston/lib/winston/common.js"(exports2) {
     "use strict";
-    var { format: format3 } = __require("util");
+    var { format: format4 } = __require("util");
     exports2.warn = {
       deprecated(prop) {
         return () => {
-          throw new Error(format3("{ %s } was removed in winston@3.0.0.", prop));
+          throw new Error(format4("{ %s } was removed in winston@3.0.0.", prop));
         };
       },
       useFormat(prop) {
         return () => {
           throw new Error([
-            format3("{ %s } was removed in winston@3.0.0.", prop),
+            format4("{ %s } was removed in winston@3.0.0.", prop),
             "Use a custom winston.format = winston.format(function) instead."
           ].join("\n"));
         };
@@ -33128,7 +33128,7 @@ var require_modern = __commonJS({
     "use strict";
     var util3 = __require("util");
     var Writable = require_stream_writable();
-    var { LEVEL: LEVEL3 } = require_triple_beam();
+    var { LEVEL: LEVEL4 } = require_triple_beam();
     var TransportStream3 = module.exports = function TransportStream4(options = {}) {
       Writable.call(this, { objectMode: true, highWaterMark: options.highWaterMark });
       this.format = options.format;
@@ -33158,7 +33158,7 @@ var require_modern = __commonJS({
         return callback(null);
       }
       const level = this.level || this.parent && this.parent.level;
-      if (!level || this.levels[level] >= this.levels[info2[LEVEL3]]) {
+      if (!level || this.levels[level] >= this.levels[info2[LEVEL4]]) {
         if (info2 && !this.format) {
           return this.log(info2, callback);
         }
@@ -33221,7 +33221,7 @@ var require_modern = __commonJS({
         return false;
       }
       const level = this.level || this.parent && this.parent.level;
-      if (info2.exception === true || !level || this.levels[level] >= this.levels[info2[LEVEL3]]) {
+      if (info2.exception === true || !level || this.levels[level] >= this.levels[info2[LEVEL4]]) {
         if (this.handleExceptions || info2.exception !== true) {
           return true;
         }
@@ -33239,7 +33239,7 @@ var require_legacy = __commonJS({
   "node_modules/winston-transport/legacy.js"(exports2, module) {
     "use strict";
     var util3 = __require("util");
-    var { LEVEL: LEVEL3 } = require_triple_beam();
+    var { LEVEL: LEVEL4 } = require_triple_beam();
     var TransportStream3 = require_modern();
     var LegacyTransportStream = module.exports = function LegacyTransportStream2(options = {}) {
       TransportStream3.call(this, options);
@@ -33263,8 +33263,8 @@ var require_legacy = __commonJS({
       if (this.silent || info2.exception === true && !this.handleExceptions) {
         return callback(null);
       }
-      if (!this.level || this.levels[this.level] >= this.levels[info2[LEVEL3]]) {
-        this.transport.log(info2[LEVEL3], info2.message, info2, this._nop);
+      if (!this.level || this.levels[this.level] >= this.levels[info2[LEVEL4]]) {
+        this.transport.log(info2[LEVEL4], info2.message, info2, this._nop);
       }
       callback(null);
     };
@@ -33272,7 +33272,7 @@ var require_legacy = __commonJS({
       for (let i = 0; i < chunks.length; i++) {
         if (this._accept(chunks[i])) {
           this.transport.log(
-            chunks[i].chunk[LEVEL3],
+            chunks[i].chunk[LEVEL4],
             chunks[i].chunk.message,
             chunks[i].chunk,
             this._nop
@@ -33314,7 +33314,7 @@ var require_console = __commonJS({
   "node_modules/winston/lib/winston/transports/console.js"(exports2, module) {
     "use strict";
     var os8 = __require("os");
-    var { LEVEL: LEVEL3, MESSAGE: MESSAGE3 } = require_triple_beam();
+    var { LEVEL: LEVEL4, MESSAGE: MESSAGE3 } = require_triple_beam();
     var TransportStream3 = require_winston_transport();
     module.exports = class Console extends TransportStream3 {
       /**
@@ -33342,7 +33342,7 @@ var require_console = __commonJS({
        */
       log(info2, callback) {
         setImmediate(() => this.emit("logged", info2));
-        if (this.stderrLevels[info2[LEVEL3]]) {
+        if (this.stderrLevels[info2[LEVEL4]]) {
           if (console._stderr && !this.forceConsole) {
             console._stderr.write(`${info2[MESSAGE3]}${this.eol}`);
           } else {
@@ -33352,7 +33352,7 @@ var require_console = __commonJS({
             callback();
           }
           return;
-        } else if (this.consoleWarnLevels[info2[LEVEL3]]) {
+        } else if (this.consoleWarnLevels[info2[LEVEL4]]) {
           if (console._stderr && !this.forceConsole) {
             console._stderr.write(`${info2[MESSAGE3]}${this.eol}`);
           } else {
@@ -37540,15 +37540,15 @@ var require_index_cjs = __commonJS({
       };
     }
     function wrapConversion(toModel, graph) {
-      const path9 = [graph[toModel].parent, toModel];
+      const path10 = [graph[toModel].parent, toModel];
       let fn = convert$1[graph[toModel].parent][toModel];
       let cur = graph[toModel].parent;
       while (graph[cur].parent) {
-        path9.unshift(graph[cur].parent);
+        path10.unshift(graph[cur].parent);
         fn = link(convert$1[graph[cur].parent][cur], fn);
         cur = graph[cur].parent;
       }
-      fn.conversion = path9;
+      fn.conversion = path10;
       return fn;
     }
     function route(fromModel) {
@@ -38274,7 +38274,7 @@ var require_file2 = __commonJS({
   "node_modules/winston/lib/winston/transports/file.js"(exports2, module) {
     "use strict";
     var fs8 = __require("fs");
-    var path9 = __require("path");
+    var path10 = __require("path");
     var asyncSeries = require_series();
     var zlib2 = __require("zlib");
     var { MESSAGE: MESSAGE3 } = require_triple_beam();
@@ -38304,14 +38304,14 @@ var require_file2 = __commonJS({
         this._onError = this._onError.bind(this);
         if (options.filename || options.dirname) {
           throwIf("filename or dirname", "stream");
-          this._basename = this.filename = options.filename ? path9.basename(options.filename) : "winston.log";
-          this.dirname = options.dirname || path9.dirname(options.filename);
+          this._basename = this.filename = options.filename ? path10.basename(options.filename) : "winston.log";
+          this.dirname = options.dirname || path10.dirname(options.filename);
           this.options = options.options || { flags: "a" };
         } else if (options.stream) {
           console.warn("options.stream will be removed in winston@4. Use winston.transports.Stream");
           throwIf("stream", "filename", "maxsize");
           this._dest = this._stream.pipe(this._setupStream(options.stream));
-          this.dirname = path9.dirname(this._dest.path);
+          this.dirname = path10.dirname(this._dest.path);
         } else {
           throw new Error("Cannot log to file without filename or stream.");
         }
@@ -38474,7 +38474,7 @@ var require_file2 = __commonJS({
           options = {};
         }
         options = normalizeQuery(options);
-        const file = path9.join(this.dirname, this.filename);
+        const file = path10.join(this.dirname, this.filename);
         let buff = "";
         let results = [];
         let row = 0;
@@ -38579,7 +38579,7 @@ var require_file2 = __commonJS({
        * TODO: Refactor me.
        */
       stream(options = {}) {
-        const file = path9.join(this.dirname, this.filename);
+        const file = path10.join(this.dirname, this.filename);
         const stream4 = new Stream2();
         const tail = {
           file,
@@ -38629,7 +38629,7 @@ var require_file2 = __commonJS({
        */
       stat(callback) {
         const target = this._getFile();
-        const fullpath = path9.join(this.dirname, target);
+        const fullpath = path10.join(this.dirname, target);
         fs8.stat(fullpath, (err, stat2) => {
           if (err && err.code === "ENOENT") {
             debug2("ENOENT\xA0ok", fullpath);
@@ -38733,7 +38733,7 @@ var require_file2 = __commonJS({
        * @returns {WritableStream} Stream that writes to disk for the active file.
        */
       _createStream(source) {
-        const fullpath = path9.join(this.dirname, this.filename);
+        const fullpath = path10.join(this.dirname, this.filename);
         debug2("create stream start", fullpath, this.options);
         const dest = fs8.createWriteStream(fullpath, this.options).on("error", (err) => debug2(err)).on("close", () => debug2("close", dest.path, dest.bytesWritten)).on("open", () => {
           debug2("file open ok", fullpath);
@@ -38758,16 +38758,16 @@ var require_file2 = __commonJS({
        */
       _incFile(callback) {
         debug2("_incFile", this.filename);
-        const ext = path9.extname(this._basename);
-        const basename6 = path9.basename(this._basename, ext);
+        const ext = path10.extname(this._basename);
+        const basename6 = path10.basename(this._basename, ext);
         const tasks = [];
         if (this.zippedArchive) {
           tasks.push(
             function(cb) {
               const num = this._created > 0 && !this.tailable ? this._created : "";
               this._compressFile(
-                path9.join(this.dirname, `${basename6}${num}${ext}`),
-                path9.join(this.dirname, `${basename6}${num}${ext}.gz`),
+                path10.join(this.dirname, `${basename6}${num}${ext}`),
+                path10.join(this.dirname, `${basename6}${num}${ext}.gz`),
                 cb
               );
             }.bind(this)
@@ -38792,8 +38792,8 @@ var require_file2 = __commonJS({
        * @private
        */
       _getFile() {
-        const ext = path9.extname(this._basename);
-        const basename6 = path9.basename(this._basename, ext);
+        const ext = path10.extname(this._basename);
+        const basename6 = path10.basename(this._basename, ext);
         const isRotation = this.rotationFormat ? this.rotationFormat() : this._created;
         return !this.tailable && this._created ? `${basename6}${isRotation}${ext}` : `${basename6}${ext}`;
       }
@@ -38813,7 +38813,7 @@ var require_file2 = __commonJS({
         const isOldest = oldest !== 0 ? oldest : "";
         const isZipped = this.zippedArchive ? ".gz" : "";
         const filePath = `${basename6}${isOldest}${ext}${isZipped}`;
-        const target = path9.join(this.dirname, filePath);
+        const target = path10.join(this.dirname, filePath);
         fs8.unlink(target, callback);
       }
       /**
@@ -38836,20 +38836,20 @@ var require_file2 = __commonJS({
         for (let x = this.maxFiles - 1; x > 1; x--) {
           tasks.push(function(i, cb) {
             let fileName = `${basename6}${i - 1}${ext}${isZipped}`;
-            const tmppath = path9.join(this.dirname, fileName);
+            const tmppath = path10.join(this.dirname, fileName);
             fs8.exists(tmppath, (exists3) => {
               if (!exists3) {
                 return cb(null);
               }
               fileName = `${basename6}${i}${ext}${isZipped}`;
-              fs8.rename(tmppath, path9.join(this.dirname, fileName), cb);
+              fs8.rename(tmppath, path10.join(this.dirname, fileName), cb);
             });
           }.bind(this, x));
         }
         asyncSeries(tasks, () => {
           fs8.rename(
-            path9.join(this.dirname, `${basename6}${ext}${isZipped}`),
-            path9.join(this.dirname, `${basename6}1${ext}${isZipped}`),
+            path10.join(this.dirname, `${basename6}${ext}${isZipped}`),
+            path10.join(this.dirname, `${basename6}1${ext}${isZipped}`),
             callback
           );
         });
@@ -38962,9 +38962,9 @@ var require_http = __commonJS({
         };
         const auth2 = options.params.auth || null;
         delete options.params.auth;
-        const path9 = options.params.path || null;
+        const path10 = options.params.path || null;
         delete options.params.path;
-        this._request(options, auth2, path9, (err, res, body2) => {
+        this._request(options, auth2, path10, (err, res, body2) => {
           if (res && res.statusCode !== 200) {
             err = new Error(`Invalid HTTP Status Code: ${res.statusCode}`);
           }
@@ -38992,12 +38992,12 @@ var require_http = __commonJS({
           method: "stream",
           params: options
         };
-        const path9 = options.params.path || null;
+        const path10 = options.params.path || null;
         delete options.params.path;
         const auth2 = options.params.auth || null;
         delete options.params.auth;
         let buff = "";
-        const req = this._request(options, auth2, path9);
+        const req = this._request(options, auth2, path10);
         stream4.destroy = () => req.destroy();
         req.on("data", (data) => {
           data = (buff + data).split(/\n+/);
@@ -39023,14 +39023,14 @@ var require_http = __commonJS({
        * @param {string} path - request path
        * @param {function} callback - Continuation to respond to when complete.
        */
-      _request(options, auth2, path9, callback) {
+      _request(options, auth2, path10, callback) {
         options = options || {};
         auth2 = auth2 || this.auth;
-        path9 = path9 || this.path || "";
+        path10 = path10 || this.path || "";
         if (this.batch) {
-          this._doBatch(options, callback, auth2, path9);
+          this._doBatch(options, callback, auth2, path10);
         } else {
-          this._doRequest(options, callback, auth2, path9);
+          this._doRequest(options, callback, auth2, path10);
         }
       }
       /**
@@ -39040,18 +39040,18 @@ var require_http = __commonJS({
        * @param {Object?} auth - authentication options
        * @param {string} path - request path
        */
-      _doBatch(options, callback, auth2, path9) {
+      _doBatch(options, callback, auth2, path10) {
         this.batchOptions.push(options);
         if (this.batchOptions.length === 1) {
           const me = this;
           this.batchCallback = callback;
           this.batchTimeoutID = setTimeout(function() {
             me.batchTimeoutID = -1;
-            me._doBatchRequest(me.batchCallback, auth2, path9);
+            me._doBatchRequest(me.batchCallback, auth2, path10);
           }, this.batchInterval);
         }
         if (this.batchOptions.length === this.batchCount) {
-          this._doBatchRequest(this.batchCallback, auth2, path9);
+          this._doBatchRequest(this.batchCallback, auth2, path10);
         }
       }
       /**
@@ -39060,14 +39060,14 @@ var require_http = __commonJS({
        * @param {Object?} auth - authentication options
        * @param {string} path - request path
        */
-      _doBatchRequest(callback, auth2, path9) {
+      _doBatchRequest(callback, auth2, path10) {
         if (this.batchTimeoutID > 0) {
           clearTimeout(this.batchTimeoutID);
           this.batchTimeoutID = -1;
         }
         const batchOptionsCopy = this.batchOptions.slice();
         this.batchOptions = [];
-        this._doRequest(batchOptionsCopy, callback, auth2, path9);
+        this._doRequest(batchOptionsCopy, callback, auth2, path10);
       }
       /**
        * Make a request to a winstond server or any http server which can
@@ -39077,7 +39077,7 @@ var require_http = __commonJS({
        * @param {Object?} auth - authentication options
        * @param {string} path - request path
        */
-      _doRequest(options, callback, auth2, path9) {
+      _doRequest(options, callback, auth2, path10) {
         const headers = Object.assign({}, this.headers);
         if (auth2 && auth2.bearer) {
           headers.Authorization = `Bearer ${auth2.bearer}`;
@@ -39087,7 +39087,7 @@ var require_http = __commonJS({
           method: "POST",
           host: this.host,
           port: this.port,
-          path: `/${path9.replace(/^\//, "")}`,
+          path: `/${path10.replace(/^\//, "")}`,
           headers,
           auth: auth2 && auth2.username && auth2.password ? `${auth2.username}:${auth2.password}` : "",
           agent: this.agent
@@ -40007,7 +40007,7 @@ var require_logger = __commonJS({
     "use strict";
     var { Stream: Stream2, Transform: Transform3 } = require_readable2();
     var asyncForEach = require_forEach();
-    var { LEVEL: LEVEL3, SPLAT } = require_triple_beam();
+    var { LEVEL: LEVEL4, SPLAT } = require_triple_beam();
     var isStream = require_is_stream();
     var ExceptionHandler = require_exception_handler();
     var RejectionHandler = require_rejection_handler();
@@ -40056,7 +40056,7 @@ var require_logger = __commonJS({
        */
       configure({
         silent,
-        format: format3,
+        format: format4,
         defaultMeta,
         levels,
         level = "info",
@@ -40075,7 +40075,7 @@ var require_logger = __commonJS({
           this.clear();
         }
         this.silent = silent;
-        this.format = format3 || this.format || require_json()();
+        this.format = format4 || this.format || require_json()();
         this.defaultMeta = defaultMeta || null;
         this.levels = levels || this.levels || config.npm.levels;
         this.level = level;
@@ -40179,19 +40179,19 @@ var require_logger = __commonJS({
       /* eslint-enable valid-jsdoc */
       log(level, msg, ...splat) {
         if (arguments.length === 1) {
-          level[LEVEL3] = level.level;
+          level[LEVEL4] = level.level;
           this._addDefaultMeta(level);
           this.write(level);
           return this;
         }
         if (arguments.length === 2) {
           if (msg && typeof msg === "object") {
-            msg[LEVEL3] = msg.level = level;
+            msg[LEVEL4] = msg.level = level;
             this._addDefaultMeta(msg);
             this.write(msg);
             return this;
           }
-          msg = { [LEVEL3]: level, level, message: msg };
+          msg = { [LEVEL4]: level, level, message: msg };
           this._addDefaultMeta(msg);
           this.write(msg);
           return this;
@@ -40201,7 +40201,7 @@ var require_logger = __commonJS({
           const tokens = msg && msg.match && msg.match(formatRegExp);
           if (!tokens) {
             const info2 = Object.assign({}, this.defaultMeta, meta, {
-              [LEVEL3]: level,
+              [LEVEL4]: level,
               [SPLAT]: splat,
               level,
               message: msg
@@ -40214,7 +40214,7 @@ var require_logger = __commonJS({
           }
         }
         this.write(Object.assign({}, this.defaultMeta, {
-          [LEVEL3]: level,
+          [LEVEL4]: level,
           [SPLAT]: splat,
           level,
           message: msg
@@ -40233,11 +40233,11 @@ var require_logger = __commonJS({
         if (this.silent) {
           return callback();
         }
-        if (!info2[LEVEL3]) {
-          info2[LEVEL3] = info2.level;
+        if (!info2[LEVEL4]) {
+          info2[LEVEL4] = info2.level;
         }
-        if (!this.levels[info2[LEVEL3]] && this.levels[info2[LEVEL3]] !== 0) {
-          console.error("[winston] Unknown logger level: %s", info2[LEVEL3]);
+        if (!this.levels[info2[LEVEL4]] && this.levels[info2[LEVEL4]] !== 0) {
+          console.error("[winston] Unknown logger level: %s", info2[LEVEL4]);
         }
         if (!this._readableState.pipes) {
           console.error(
@@ -40543,7 +40543,7 @@ var require_logger = __commonJS({
 var require_create_logger = __commonJS({
   "node_modules/winston/lib/winston/create-logger.js"(exports2, module) {
     "use strict";
-    var { LEVEL: LEVEL3 } = require_triple_beam();
+    var { LEVEL: LEVEL4 } = require_triple_beam();
     var config = require_config2();
     var Logger = require_logger();
     var debug2 = require_node2()("winston:create-logger");
@@ -40575,7 +40575,7 @@ var require_create_logger = __commonJS({
           if (args.length === 1) {
             const [msg] = args;
             const info2 = msg && msg.message && msg || { message: msg };
-            info2.level = info2[LEVEL3] = level;
+            info2.level = info2[LEVEL4] = level;
             self2._addDefaultMeta(info2);
             self2.write(info2);
             return this || logger7;
@@ -40858,18 +40858,18 @@ var require_lazy = __commonJS({
     exports2.findNativeLazy = findNativeLazy;
     exports2.usesNativeLazy = usesNativeLazy;
     exports2.resetNativeLazy = resetNativeLazy;
-    var winston3 = __importStar(require_winston());
+    var winston4 = __importStar(require_winston());
     var levels_1 = require_levels2();
     var nativeProbe;
-    function findNativeLazy(create = winston3.createLogger) {
+    function findNativeLazy(create = winston4.createLogger) {
       try {
         let seen;
         const probe = create({
           levels: { ...levels_1.LOG_LEVELS },
           level: "error",
           // A silent transport, so the probe doesn't warn about having none.
-          transports: [new winston3.transports.Console({ silent: true })],
-          format: winston3.format((info2) => {
+          transports: [new winston4.transports.Console({ silent: true })],
+          format: winston4.format((info2) => {
             seen = info2.message;
             return false;
           })()
@@ -40923,7 +40923,7 @@ var require_lazy = __commonJS({
       }
       return logLevel;
     }
-    var LazyLogger = class extends winston3.Logger {
+    var LazyLogger = class extends winston4.Logger {
       error = createLeveledLog("error");
       warn = createLeveledLog("warn");
       info = createLeveledLog("info");
@@ -41005,7 +41005,7 @@ var require_host = __commonJS({
     })();
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.HostLogger = void 0;
-    var winston3 = __importStar(require_winston());
+    var winston4 = __importStar(require_winston());
     var format_1 = require_format();
     var lazy_1 = require_lazy();
     var levels_1 = require_levels2();
@@ -41015,18 +41015,18 @@ var require_host = __commonJS({
       host;
       levelSubscription;
       constructor(host, options = {}) {
-        const format3 = options.format ?? format_1.defaultFormat;
+        const format4 = options.format ?? format_1.defaultFormat;
         const level = host.getLevel();
         const winstonLevel = level === "off" ? "info" : level;
         super({
           level: winstonLevel,
           levels: { ...levels_1.LOG_LEVELS },
           silent: level === "off",
-          transports: [host.createTransport(winston3.format.printf(format3)), ...options.transports ?? []]
+          transports: [host.createTransport(winston4.format.printf(format4)), ...options.transports ?? []]
         });
         this.transports.forEach((t) => t.level = winstonLevel);
         this.host = host;
-        this.format_ = format3;
+        this.format_ = format4;
         this.levelSubscription = host.onLevelChange?.((newLevel) => (0, levels_1.setLogLevel)(this, newLevel));
       }
       /** Sets the level of the logger and its transports; `"off"` silences it. */
@@ -47089,13 +47089,13 @@ These characters are not allowed in the artifact name due to limitations with ce
   }
   info(`Artifact name is valid!`);
 }
-function validateFilePath(path9) {
-  if (!path9) {
+function validateFilePath(path10) {
+  if (!path10) {
     throw new Error(`Provided file path input during validation is empty`);
   }
   for (const [invalidCharacterKey, errorMessageForCharacter] of invalidArtifactFilePathCharacters) {
-    if (path9.includes(invalidCharacterKey)) {
-      throw new Error(`The path for one of the files in artifact is not valid: ${path9}. Contains the following character: ${errorMessageForCharacter}
+    if (path10.includes(invalidCharacterKey)) {
+      throw new Error(`The path for one of the files in artifact is not valid: ${path10}. Contains the following character: ${errorMessageForCharacter}
           
 Invalid characters include: ${Array.from(invalidArtifactFilePathCharacters.values()).toString()}
           
@@ -48563,11 +48563,11 @@ var init_restError = __esm({
 });
 
 // node_modules/@typespec/ts-http-runtime/dist/esm/util/bytesEncoding.js
-function uint8ArrayToString(bytes, format3) {
-  return Buffer.from(bytes).toString(format3);
+function uint8ArrayToString(bytes, format4) {
+  return Buffer.from(bytes).toString(format4);
 }
-function stringToUint8Array(value, format3) {
-  return Buffer.from(value, format3);
+function stringToUint8Array(value, format4) {
+  return Buffer.from(value, format4);
 }
 var init_bytesEncoding = __esm({
   "node_modules/@typespec/ts-http-runtime/dist/esm/util/bytesEncoding.js"() {
@@ -49981,12 +49981,12 @@ var require_common2 = __commonJS({
             args.unshift("%O");
           }
           let index = 0;
-          args[0] = args[0].replace(/%([a-zA-Z%])/g, (match, format3) => {
+          args[0] = args[0].replace(/%([a-zA-Z%])/g, (match, format4) => {
             if (match === "%%") {
               return "%";
             }
             index++;
-            const formatter = createDebug.formatters[format3];
+            const formatter = createDebug.formatters[format4];
             if (typeof formatter === "function") {
               const val = args[index];
               match = formatter.call(self2, val);
@@ -52155,11 +52155,11 @@ function isError2(e) {
 function randomUUID3() {
   return randomUUID2();
 }
-function uint8ArrayToString2(bytes, format3) {
-  return uint8ArrayToString(bytes, format3);
+function uint8ArrayToString2(bytes, format4) {
+  return uint8ArrayToString(bytes, format4);
 }
-function stringToUint8Array2(value, format3) {
-  return stringToUint8Array(value, format3);
+function stringToUint8Array2(value, format4) {
+  return stringToUint8Array(value, format4);
 }
 var isNodeLike2;
 var init_esm5 = __esm({
@@ -54567,15 +54567,15 @@ function getRequestUrl(baseUri, operationSpec, operationArguments, fallbackObjec
   let isAbsolutePath = false;
   let requestUrl = replaceAll(baseUri, urlReplacements);
   if (operationSpec.path) {
-    let path9 = replaceAll(operationSpec.path, urlReplacements);
-    if (operationSpec.path === "/{nextLink}" && path9.startsWith("/")) {
-      path9 = path9.substring(1);
+    let path10 = replaceAll(operationSpec.path, urlReplacements);
+    if (operationSpec.path === "/{nextLink}" && path10.startsWith("/")) {
+      path10 = path10.substring(1);
     }
-    if (isAbsoluteUrl(path9)) {
-      requestUrl = path9;
+    if (isAbsoluteUrl(path10)) {
+      requestUrl = path10;
       isAbsolutePath = true;
     } else {
-      requestUrl = appendPath(requestUrl, path9);
+      requestUrl = appendPath(requestUrl, path10);
     }
   }
   const { queryParams, sequenceParams } = calculateQueryParameters(operationSpec, operationArguments, fallbackObject);
@@ -54621,9 +54621,9 @@ function appendPath(url2, pathToAppend) {
   }
   const searchStart = pathToAppend.indexOf("?");
   if (searchStart !== -1) {
-    const path9 = pathToAppend.substring(0, searchStart);
+    const path10 = pathToAppend.substring(0, searchStart);
     const search = pathToAppend.substring(searchStart + 1);
-    newPath = newPath + path9;
+    newPath = newPath + path10;
     if (search) {
       parsedUrl.search = parsedUrl.search ? `${parsedUrl.search}&${search}` : search;
     }
@@ -57695,16 +57695,16 @@ var init_Matcher = __esm({
        * @returns {string|undefined}
        */
       getCurrentTag() {
-        const path9 = this._matcher.path;
-        return path9.length > 0 ? path9[path9.length - 1].tag : void 0;
+        const path10 = this._matcher.path;
+        return path10.length > 0 ? path10[path10.length - 1].tag : void 0;
       }
       /**
        * Get current namespace.
        * @returns {string|undefined}
        */
       getCurrentNamespace() {
-        const path9 = this._matcher.path;
-        return path9.length > 0 ? path9[path9.length - 1].namespace : void 0;
+        const path10 = this._matcher.path;
+        return path10.length > 0 ? path10[path10.length - 1].namespace : void 0;
       }
       /**
        * Get current node's attribute value.
@@ -57712,9 +57712,9 @@ var init_Matcher = __esm({
        * @returns {*}
        */
       getAttrValue(attrName) {
-        const path9 = this._matcher.path;
-        if (path9.length === 0) return void 0;
-        return path9[path9.length - 1].values?.[attrName];
+        const path10 = this._matcher.path;
+        if (path10.length === 0) return void 0;
+        return path10[path10.length - 1].values?.[attrName];
       }
       /**
        * Check if current node has an attribute.
@@ -57722,9 +57722,9 @@ var init_Matcher = __esm({
        * @returns {boolean}
        */
       hasAttr(attrName) {
-        const path9 = this._matcher.path;
-        if (path9.length === 0) return false;
-        const current = path9[path9.length - 1];
+        const path10 = this._matcher.path;
+        if (path10.length === 0) return false;
+        const current = path10[path10.length - 1];
         return current.values !== void 0 && attrName in current.values;
       }
       /**
@@ -57750,18 +57750,18 @@ var init_Matcher = __esm({
        * @returns {number}
        */
       getPosition() {
-        const path9 = this._matcher.path;
-        if (path9.length === 0) return -1;
-        return path9[path9.length - 1].position ?? 0;
+        const path10 = this._matcher.path;
+        if (path10.length === 0) return -1;
+        return path10[path10.length - 1].position ?? 0;
       }
       /**
        * Get current node's repeat counter (occurrence count of this tag name).
        * @returns {number}
        */
       getCounter() {
-        const path9 = this._matcher.path;
-        if (path9.length === 0) return -1;
-        return path9[path9.length - 1].counter ?? 0;
+        const path10 = this._matcher.path;
+        if (path10.length === 0) return -1;
+        return path10[path10.length - 1].counter ?? 0;
       }
       /**
        * Get current node's sibling index (alias for getPosition).
@@ -61220,11 +61220,11 @@ var init_crc64 = __esm({
           throw new Error("Module.ENVIRONMENT has been deprecated. To force the environment, use the ENVIRONMENT compile-time option (for example, -sENVIRONMENT=web or -sENVIRONMENT=node)");
         }
         var scriptDirectory = "";
-        function locateFile(path9) {
+        function locateFile(path10) {
           if (Module["locateFile"]) {
-            return Module["locateFile"](path9, scriptDirectory);
+            return Module["locateFile"](path10, scriptDirectory);
           }
-          return scriptDirectory + path9;
+          return scriptDirectory + path10;
         }
         var read_, readAsync, readBinary, setWindowTitle;
         function logExceptionOnExit(e) {
@@ -64816,9 +64816,9 @@ var init_StorageSharedKeyCredentialPolicy = __esm({
        * @param request -
        */
       getCanonicalizedResourceString(request2) {
-        const path9 = getURLPath(request2.url) || "/";
+        const path10 = getURLPath(request2.url) || "/";
         let canonicalizedResourceString = "";
-        canonicalizedResourceString += `/${this.factory.accountName}${path9}`;
+        canonicalizedResourceString += `/${this.factory.accountName}${path10}`;
         const queries = getURLQueries(request2.url);
         const lowercaseQueries = {};
         if (queries) {
@@ -65360,9 +65360,9 @@ function storageSharedKeyCredentialPolicy(options) {
     return canonicalizedHeadersStringToSign;
   }
   function getCanonicalizedResourceString(request2) {
-    const path9 = getURLPath(request2.url) || "/";
+    const path10 = getURLPath(request2.url) || "/";
     let canonicalizedResourceString = "";
-    canonicalizedResourceString += `/${options.accountName}${path9}`;
+    canonicalizedResourceString += `/${options.accountName}${path10}`;
     const queries = getURLQueries(request2.url);
     const lowercaseQueries = {};
     if (queries) {
@@ -80003,10 +80003,10 @@ var init_StorageContextClient = __esm({
 // node_modules/@azure/storage-blob/dist/esm/utils/utils.common.js
 function escapeURLPath(url2) {
   const urlParsed = new URL(url2);
-  let path9 = urlParsed.pathname;
-  path9 = path9 || "/";
-  path9 = escape(path9);
-  urlParsed.pathname = path9;
+  let path10 = urlParsed.pathname;
+  path10 = path10 || "/";
+  path10 = escape(path10);
+  urlParsed.pathname = path10;
   return urlParsed.toString();
 }
 function getProxyUriFromDevConnString(connectionString) {
@@ -80091,9 +80091,9 @@ function escape(text) {
 }
 function appendToURLPath(url2, name) {
   const urlParsed = new URL(url2);
-  let path9 = urlParsed.pathname;
-  path9 = path9 ? path9.endsWith("/") ? `${path9}${name}` : `${path9}/${name}` : name;
-  urlParsed.pathname = path9;
+  let path10 = urlParsed.pathname;
+  path10 = path10 ? path10.endsWith("/") ? `${path10}${name}` : `${path10}/${name}` : name;
+  urlParsed.pathname = path10;
   return urlParsed.toString();
 }
 function setURLParameter2(url2, name, value) {
@@ -88052,8 +88052,8 @@ var require_minimatch = __commonJS({
       return new Minimatch(pattern, options).match(p);
     };
     module.exports = minimatch;
-    var path9 = require_path();
-    minimatch.sep = path9.sep;
+    var path10 = require_path();
+    minimatch.sep = path10.sep;
     var GLOBSTAR = /* @__PURE__ */ Symbol("globstar **");
     minimatch.GLOBSTAR = GLOBSTAR;
     var expand2 = require_brace_expansion();
@@ -88659,8 +88659,8 @@ var require_minimatch = __commonJS({
         if (this.empty) return f === "";
         if (f === "/" && partial) return true;
         const options = this.options;
-        if (path9.sep !== "/") {
-          f = f.split(path9.sep).join("/");
+        if (path10.sep !== "/") {
+          f = f.split(path10.sep).join("/");
         }
         f = f.split(slashSplit);
         this.debug(this.pattern, "split", f);
@@ -88758,8 +88758,8 @@ var require_readdir_glob = __commonJS({
         });
       });
     }
-    async function* exploreWalkAsync(dir, path9, followSymlinks, useStat, shouldSkip, strict) {
-      let files = await readdir2(path9 + dir, strict);
+    async function* exploreWalkAsync(dir, path10, followSymlinks, useStat, shouldSkip, strict) {
+      let files = await readdir2(path10 + dir, strict);
       for (const file of files) {
         let name = file.name;
         if (name === void 0) {
@@ -88768,7 +88768,7 @@ var require_readdir_glob = __commonJS({
         }
         const filename = dir + "/" + name;
         const relative2 = filename.slice(1);
-        const absolute = path9 + "/" + relative2;
+        const absolute = path10 + "/" + relative2;
         let stats = null;
         if (useStat || followSymlinks) {
           stats = await stat2(absolute, followSymlinks);
@@ -88782,15 +88782,15 @@ var require_readdir_glob = __commonJS({
         if (stats.isDirectory()) {
           if (!shouldSkip(relative2)) {
             yield { relative: relative2, absolute, stats };
-            yield* exploreWalkAsync(filename, path9, followSymlinks, useStat, shouldSkip, false);
+            yield* exploreWalkAsync(filename, path10, followSymlinks, useStat, shouldSkip, false);
           }
         } else {
           yield { relative: relative2, absolute, stats };
         }
       }
     }
-    async function* explore(path9, followSymlinks, useStat, shouldSkip) {
-      yield* exploreWalkAsync("", path9, followSymlinks, useStat, shouldSkip, true);
+    async function* explore(path10, followSymlinks, useStat, shouldSkip) {
+      yield* exploreWalkAsync("", path10, followSymlinks, useStat, shouldSkip, true);
     }
     function readOptions(options) {
       return {
@@ -90828,14 +90828,14 @@ var require_polyfills = __commonJS({
       fs8.fstatSync = statFixSync(fs8.fstatSync);
       fs8.lstatSync = statFixSync(fs8.lstatSync);
       if (fs8.chmod && !fs8.lchmod) {
-        fs8.lchmod = function(path9, mode, cb) {
+        fs8.lchmod = function(path10, mode, cb) {
           if (cb) process.nextTick(cb);
         };
         fs8.lchmodSync = function() {
         };
       }
       if (fs8.chown && !fs8.lchown) {
-        fs8.lchown = function(path9, uid, gid, cb) {
+        fs8.lchown = function(path10, uid, gid, cb) {
           if (cb) process.nextTick(cb);
         };
         fs8.lchownSync = function() {
@@ -90902,9 +90902,9 @@ var require_polyfills = __commonJS({
         };
       })(fs8.readSync);
       function patchLchmod(fs9) {
-        fs9.lchmod = function(path9, mode, callback) {
+        fs9.lchmod = function(path10, mode, callback) {
           fs9.open(
-            path9,
+            path10,
             constants3.O_WRONLY | constants3.O_SYMLINK,
             mode,
             function(err, fd) {
@@ -90920,8 +90920,8 @@ var require_polyfills = __commonJS({
             }
           );
         };
-        fs9.lchmodSync = function(path9, mode) {
-          var fd = fs9.openSync(path9, constants3.O_WRONLY | constants3.O_SYMLINK, mode);
+        fs9.lchmodSync = function(path10, mode) {
+          var fd = fs9.openSync(path10, constants3.O_WRONLY | constants3.O_SYMLINK, mode);
           var threw = true;
           var ret;
           try {
@@ -90942,8 +90942,8 @@ var require_polyfills = __commonJS({
       }
       function patchLutimes(fs9) {
         if (constants3.hasOwnProperty("O_SYMLINK") && fs9.futimes) {
-          fs9.lutimes = function(path9, at, mt, cb) {
-            fs9.open(path9, constants3.O_SYMLINK, function(er, fd) {
+          fs9.lutimes = function(path10, at, mt, cb) {
+            fs9.open(path10, constants3.O_SYMLINK, function(er, fd) {
               if (er) {
                 if (cb) cb(er);
                 return;
@@ -90955,8 +90955,8 @@ var require_polyfills = __commonJS({
               });
             });
           };
-          fs9.lutimesSync = function(path9, at, mt) {
-            var fd = fs9.openSync(path9, constants3.O_SYMLINK);
+          fs9.lutimesSync = function(path10, at, mt) {
+            var fd = fs9.openSync(path10, constants3.O_SYMLINK);
             var ret;
             var threw = true;
             try {
@@ -91074,11 +91074,11 @@ var require_legacy_streams = __commonJS({
         ReadStream,
         WriteStream
       };
-      function ReadStream(path9, options) {
-        if (!(this instanceof ReadStream)) return new ReadStream(path9, options);
+      function ReadStream(path10, options) {
+        if (!(this instanceof ReadStream)) return new ReadStream(path10, options);
         Stream2.call(this);
         var self2 = this;
-        this.path = path9;
+        this.path = path10;
         this.fd = null;
         this.readable = true;
         this.paused = false;
@@ -91123,10 +91123,10 @@ var require_legacy_streams = __commonJS({
           self2._read();
         });
       }
-      function WriteStream(path9, options) {
-        if (!(this instanceof WriteStream)) return new WriteStream(path9, options);
+      function WriteStream(path10, options) {
+        if (!(this instanceof WriteStream)) return new WriteStream(path10, options);
         Stream2.call(this);
-        this.path = path9;
+        this.path = path10;
         this.fd = null;
         this.writable = true;
         this.flags = "w";
@@ -91269,14 +91269,14 @@ var require_graceful_fs = __commonJS({
       fs9.createWriteStream = createWriteStream2;
       var fs$readFile = fs9.readFile;
       fs9.readFile = readFile;
-      function readFile(path9, options, cb) {
+      function readFile(path10, options, cb) {
         if (typeof options === "function")
           cb = options, options = null;
-        return go$readFile(path9, options, cb);
-        function go$readFile(path10, options2, cb2, startTime) {
-          return fs$readFile(path10, options2, function(err) {
+        return go$readFile(path10, options, cb);
+        function go$readFile(path11, options2, cb2, startTime) {
+          return fs$readFile(path11, options2, function(err) {
             if (err && (err.code === "EMFILE" || err.code === "ENFILE"))
-              enqueue([go$readFile, [path10, options2, cb2], err, startTime || Date.now(), Date.now()]);
+              enqueue([go$readFile, [path11, options2, cb2], err, startTime || Date.now(), Date.now()]);
             else {
               if (typeof cb2 === "function")
                 cb2.apply(this, arguments);
@@ -91286,14 +91286,14 @@ var require_graceful_fs = __commonJS({
       }
       var fs$writeFile = fs9.writeFile;
       fs9.writeFile = writeFile2;
-      function writeFile2(path9, data, options, cb) {
+      function writeFile2(path10, data, options, cb) {
         if (typeof options === "function")
           cb = options, options = null;
-        return go$writeFile(path9, data, options, cb);
-        function go$writeFile(path10, data2, options2, cb2, startTime) {
-          return fs$writeFile(path10, data2, options2, function(err) {
+        return go$writeFile(path10, data, options, cb);
+        function go$writeFile(path11, data2, options2, cb2, startTime) {
+          return fs$writeFile(path11, data2, options2, function(err) {
             if (err && (err.code === "EMFILE" || err.code === "ENFILE"))
-              enqueue([go$writeFile, [path10, data2, options2, cb2], err, startTime || Date.now(), Date.now()]);
+              enqueue([go$writeFile, [path11, data2, options2, cb2], err, startTime || Date.now(), Date.now()]);
             else {
               if (typeof cb2 === "function")
                 cb2.apply(this, arguments);
@@ -91304,14 +91304,14 @@ var require_graceful_fs = __commonJS({
       var fs$appendFile = fs9.appendFile;
       if (fs$appendFile)
         fs9.appendFile = appendFile2;
-      function appendFile2(path9, data, options, cb) {
+      function appendFile2(path10, data, options, cb) {
         if (typeof options === "function")
           cb = options, options = null;
-        return go$appendFile(path9, data, options, cb);
-        function go$appendFile(path10, data2, options2, cb2, startTime) {
-          return fs$appendFile(path10, data2, options2, function(err) {
+        return go$appendFile(path10, data, options, cb);
+        function go$appendFile(path11, data2, options2, cb2, startTime) {
+          return fs$appendFile(path11, data2, options2, function(err) {
             if (err && (err.code === "EMFILE" || err.code === "ENFILE"))
-              enqueue([go$appendFile, [path10, data2, options2, cb2], err, startTime || Date.now(), Date.now()]);
+              enqueue([go$appendFile, [path11, data2, options2, cb2], err, startTime || Date.now(), Date.now()]);
             else {
               if (typeof cb2 === "function")
                 cb2.apply(this, arguments);
@@ -91342,31 +91342,31 @@ var require_graceful_fs = __commonJS({
       var fs$readdir = fs9.readdir;
       fs9.readdir = readdir2;
       var noReaddirOptionVersions = /^v[0-5]\./;
-      function readdir2(path9, options, cb) {
+      function readdir2(path10, options, cb) {
         if (typeof options === "function")
           cb = options, options = null;
-        var go$readdir = noReaddirOptionVersions.test(process.version) ? function go$readdir2(path10, options2, cb2, startTime) {
-          return fs$readdir(path10, fs$readdirCallback(
-            path10,
+        var go$readdir = noReaddirOptionVersions.test(process.version) ? function go$readdir2(path11, options2, cb2, startTime) {
+          return fs$readdir(path11, fs$readdirCallback(
+            path11,
             options2,
             cb2,
             startTime
           ));
-        } : function go$readdir2(path10, options2, cb2, startTime) {
-          return fs$readdir(path10, options2, fs$readdirCallback(
-            path10,
+        } : function go$readdir2(path11, options2, cb2, startTime) {
+          return fs$readdir(path11, options2, fs$readdirCallback(
+            path11,
             options2,
             cb2,
             startTime
           ));
         };
-        return go$readdir(path9, options, cb);
-        function fs$readdirCallback(path10, options2, cb2, startTime) {
+        return go$readdir(path10, options, cb);
+        function fs$readdirCallback(path11, options2, cb2, startTime) {
           return function(err, files) {
             if (err && (err.code === "EMFILE" || err.code === "ENFILE"))
               enqueue([
                 go$readdir,
-                [path10, options2, cb2],
+                [path11, options2, cb2],
                 err,
                 startTime || Date.now(),
                 Date.now()
@@ -91437,7 +91437,7 @@ var require_graceful_fs = __commonJS({
         enumerable: true,
         configurable: true
       });
-      function ReadStream(path9, options) {
+      function ReadStream(path10, options) {
         if (this instanceof ReadStream)
           return fs$ReadStream.apply(this, arguments), this;
         else
@@ -91457,7 +91457,7 @@ var require_graceful_fs = __commonJS({
           }
         });
       }
-      function WriteStream(path9, options) {
+      function WriteStream(path10, options) {
         if (this instanceof WriteStream)
           return fs$WriteStream.apply(this, arguments), this;
         else
@@ -91475,22 +91475,22 @@ var require_graceful_fs = __commonJS({
           }
         });
       }
-      function createReadStream2(path9, options) {
-        return new fs9.ReadStream(path9, options);
+      function createReadStream2(path10, options) {
+        return new fs9.ReadStream(path10, options);
       }
-      function createWriteStream2(path9, options) {
-        return new fs9.WriteStream(path9, options);
+      function createWriteStream2(path10, options) {
+        return new fs9.WriteStream(path10, options);
       }
       var fs$open = fs9.open;
       fs9.open = open2;
-      function open2(path9, flags, mode, cb) {
+      function open2(path10, flags, mode, cb) {
         if (typeof mode === "function")
           cb = mode, mode = null;
-        return go$open(path9, flags, mode, cb);
-        function go$open(path10, flags2, mode2, cb2, startTime) {
-          return fs$open(path10, flags2, mode2, function(err, fd) {
+        return go$open(path10, flags, mode, cb);
+        function go$open(path11, flags2, mode2, cb2, startTime) {
+          return fs$open(path11, flags2, mode2, function(err, fd) {
             if (err && (err.code === "EMFILE" || err.code === "ENFILE"))
-              enqueue([go$open, [path10, flags2, mode2, cb2], err, startTime || Date.now(), Date.now()]);
+              enqueue([go$open, [path11, flags2, mode2, cb2], err, startTime || Date.now(), Date.now()]);
             else {
               if (typeof cb2 === "function")
                 cb2.apply(this, arguments);
@@ -93247,22 +93247,22 @@ var require_lazystream = __commonJS({
 // node_modules/normalize-path/index.js
 var require_normalize_path = __commonJS({
   "node_modules/normalize-path/index.js"(exports2, module) {
-    module.exports = function(path9, stripTrailing) {
-      if (typeof path9 !== "string") {
+    module.exports = function(path10, stripTrailing) {
+      if (typeof path10 !== "string") {
         throw new TypeError("expected path to be a string");
       }
-      if (path9 === "\\" || path9 === "/") return "/";
-      var len = path9.length;
-      if (len <= 1) return path9;
+      if (path10 === "\\" || path10 === "/") return "/";
+      var len = path10.length;
+      if (len <= 1) return path10;
       var prefix2 = "";
-      if (len > 4 && path9[3] === "\\") {
-        var ch = path9[2];
-        if ((ch === "?" || ch === ".") && path9.slice(0, 2) === "\\\\") {
-          path9 = path9.slice(2);
+      if (len > 4 && path10[3] === "\\") {
+        var ch = path10[2];
+        if ((ch === "?" || ch === ".") && path10.slice(0, 2) === "\\\\") {
+          path10 = path10.slice(2);
           prefix2 = "//";
         }
       }
-      var segs = path9.split(/[/\\]+/);
+      var segs = path10.split(/[/\\]+/);
       if (stripTrailing !== false && segs[segs.length - 1] === "") {
         segs.pop();
       }
@@ -94130,8 +94130,8 @@ var require_inspect = __commonJS({
   "node_modules/archiver-utils/node_modules/readable-stream/lib/ours/util/inspect.js"(exports2, module) {
     "use strict";
     module.exports = {
-      format(format3, ...args) {
-        return format3.replace(/%([sdifj])/g, function(...[_unused, type]) {
+      format(format4, ...args) {
+        return format4.replace(/%([sdifj])/g, function(...[_unused, type]) {
           const replacement = args.shift();
           if (type === "f") {
             return replacement.toFixed(6);
@@ -94180,7 +94180,7 @@ var require_inspect = __commonJS({
 var require_errors5 = __commonJS({
   "node_modules/archiver-utils/node_modules/readable-stream/lib/ours/errors.js"(exports2, module) {
     "use strict";
-    var { format: format3, inspect: inspect2 } = require_inspect();
+    var { format: format4, inspect: inspect2 } = require_inspect();
     var { AggregateError: CustomAggregateError } = require_primordials();
     var AggregateError2 = globalThis.AggregateError || CustomAggregateError;
     var kIsNodeError = /* @__PURE__ */ Symbol("kIsNodeError");
@@ -94230,7 +94230,7 @@ var require_errors5 = __commonJS({
       if (args.length === 0) {
         return msg;
       }
-      return format3(msg, ...args);
+      return format4(msg, ...args);
     }
     function E(code, message, Base) {
       if (!Base) {
@@ -95167,7 +95167,7 @@ var require_util10 = __commonJS({
   "node_modules/archiver-utils/node_modules/readable-stream/lib/ours/util.js"(exports2, module) {
     "use strict";
     var bufferModule = __require("buffer");
-    var { format: format3, inspect: inspect2 } = require_inspect();
+    var { format: format4, inspect: inspect2 } = require_inspect();
     var {
       codes: { ERR_INVALID_ARG_TYPE }
     } = require_errors5();
@@ -95232,7 +95232,7 @@ var require_util10 = __commonJS({
         return function() {
         };
       },
-      format: format3,
+      format: format4,
       inspect: inspect2,
       types: {
         isAsyncFunction(fn) {
@@ -102120,11 +102120,11 @@ var require_commonjs3 = __commonJS({
       return (f) => f.length === len && f !== "." && f !== "..";
     };
     var defaultPlatform = typeof process === "object" && process ? typeof process.env === "object" && process.env && process.env.__MINIMATCH_TESTING_PLATFORM__ || process.platform : "posix";
-    var path9 = {
+    var path10 = {
       win32: { sep: "\\" },
       posix: { sep: "/" }
     };
-    exports2.sep = defaultPlatform === "win32" ? path9.win32.sep : path9.posix.sep;
+    exports2.sep = defaultPlatform === "win32" ? path10.win32.sep : path10.posix.sep;
     exports2.minimatch.sep = exports2.sep;
     exports2.GLOBSTAR = /* @__PURE__ */ Symbol("globstar **");
     exports2.minimatch.GLOBSTAR = exports2.GLOBSTAR;
@@ -105445,12 +105445,12 @@ var require_commonjs6 = __commonJS({
       /**
        * Get the Path object referenced by the string path, resolved from this Path
        */
-      resolve(path9) {
-        if (!path9) {
+      resolve(path10) {
+        if (!path10) {
           return this;
         }
-        const rootPath = this.getRootString(path9);
-        const dir = path9.substring(rootPath.length);
+        const rootPath = this.getRootString(path10);
+        const dir = path10.substring(rootPath.length);
         const dirParts = dir.split(this.splitSep);
         const result = rootPath ? this.getRoot(rootPath).#resolveParts(dirParts) : this.#resolveParts(dirParts);
         return result;
@@ -106203,8 +106203,8 @@ var require_commonjs6 = __commonJS({
       /**
        * @internal
        */
-      getRootString(path9) {
-        return node_path_1.win32.parse(path9).root;
+      getRootString(path10) {
+        return node_path_1.win32.parse(path10).root;
       }
       /**
        * @internal
@@ -106251,8 +106251,8 @@ var require_commonjs6 = __commonJS({
       /**
        * @internal
        */
-      getRootString(path9) {
-        return path9.startsWith("/") ? "/" : "";
+      getRootString(path10) {
+        return path10.startsWith("/") ? "/" : "";
       }
       /**
        * @internal
@@ -106342,11 +106342,11 @@ var require_commonjs6 = __commonJS({
       /**
        * Get the depth of a provided path, string, or the cwd
        */
-      depth(path9 = this.cwd) {
-        if (typeof path9 === "string") {
-          path9 = this.cwd.resolve(path9);
+      depth(path10 = this.cwd) {
+        if (typeof path10 === "string") {
+          path10 = this.cwd.resolve(path10);
         }
-        return path9.depth();
+        return path10.depth();
       }
       /**
        * Return the cache of child entries.  Exposed so subclasses can create
@@ -106833,9 +106833,9 @@ var require_commonjs6 = __commonJS({
         process5();
         return results;
       }
-      chdir(path9 = this.cwd) {
+      chdir(path10 = this.cwd) {
         const oldCwd = this.cwd;
-        this.cwd = typeof path9 === "string" ? this.cwd.resolve(path9) : path9;
+        this.cwd = typeof path10 === "string" ? this.cwd.resolve(path10) : path10;
         this.cwd[setAsCwd](oldCwd);
       }
     };
@@ -107223,8 +107223,8 @@ var require_processor = __commonJS({
       }
       // match, absolute, ifdir
       entries() {
-        return [...this.store.entries()].map(([path9, n]) => [
-          path9,
+        return [...this.store.entries()].map(([path10, n]) => [
+          path10,
           !!(n & 2),
           !!(n & 1)
         ]);
@@ -107442,9 +107442,9 @@ var require_walker = __commonJS({
       signal;
       maxDepth;
       includeChildMatches;
-      constructor(patterns, path9, opts) {
+      constructor(patterns, path10, opts) {
         this.patterns = patterns;
-        this.path = path9;
+        this.path = path10;
         this.opts = opts;
         this.#sep = !opts.posix && opts.platform === "win32" ? "\\" : "/";
         this.includeChildMatches = opts.includeChildMatches !== false;
@@ -107463,11 +107463,11 @@ var require_walker = __commonJS({
           });
         }
       }
-      #ignored(path9) {
-        return this.seen.has(path9) || !!this.#ignore?.ignored?.(path9);
+      #ignored(path10) {
+        return this.seen.has(path10) || !!this.#ignore?.ignored?.(path10);
       }
-      #childrenIgnored(path9) {
-        return !!this.#ignore?.childrenIgnored?.(path9);
+      #childrenIgnored(path10) {
+        return !!this.#ignore?.childrenIgnored?.(path10);
       }
       // backpressure mechanism
       pause() {
@@ -107683,8 +107683,8 @@ var require_walker = __commonJS({
     exports2.GlobUtil = GlobUtil;
     var GlobWalker = class extends GlobUtil {
       matches = /* @__PURE__ */ new Set();
-      constructor(patterns, path9, opts) {
-        super(patterns, path9, opts);
+      constructor(patterns, path10, opts) {
+        super(patterns, path10, opts);
       }
       matchEmit(e) {
         this.matches.add(e);
@@ -107722,8 +107722,8 @@ var require_walker = __commonJS({
     exports2.GlobWalker = GlobWalker;
     var GlobStream = class extends GlobUtil {
       results;
-      constructor(patterns, path9, opts) {
-        super(patterns, path9, opts);
+      constructor(patterns, path10, opts) {
+        super(patterns, path10, opts);
         this.results = new minipass_1.Minipass({
           signal: this.signal,
           objectMode: true
@@ -108079,7 +108079,7 @@ var require_commonjs7 = __commonJS({
 var require_file3 = __commonJS({
   "node_modules/archiver-utils/file.js"(exports2, module) {
     var fs8 = require_graceful_fs();
-    var path9 = __require("path");
+    var path10 = __require("path");
     var flatten = require_flatten();
     var difference = require_difference();
     var union = require_union();
@@ -108104,7 +108104,7 @@ var require_file3 = __commonJS({
       return result;
     };
     file.exists = function() {
-      var filepath = path9.join.apply(path9, arguments);
+      var filepath = path10.join.apply(path10, arguments);
       return fs8.existsSync(filepath);
     };
     file.expand = function(...args) {
@@ -108118,7 +108118,7 @@ var require_file3 = __commonJS({
       });
       if (options.filter) {
         matches = matches.filter(function(filepath) {
-          filepath = path9.join(options.cwd || "", filepath);
+          filepath = path10.join(options.cwd || "", filepath);
           try {
             if (typeof options.filter === "function") {
               return options.filter(filepath);
@@ -108135,7 +108135,7 @@ var require_file3 = __commonJS({
     file.expandMapping = function(patterns, destBase, options) {
       options = Object.assign({
         rename: function(destBase2, destPath) {
-          return path9.join(destBase2 || "", destPath);
+          return path10.join(destBase2 || "", destPath);
         }
       }, options);
       var files = [];
@@ -108143,14 +108143,14 @@ var require_file3 = __commonJS({
       file.expand(options, patterns).forEach(function(src) {
         var destPath = src;
         if (options.flatten) {
-          destPath = path9.basename(destPath);
+          destPath = path10.basename(destPath);
         }
         if (options.ext) {
           destPath = destPath.replace(/(\.[^\/]*)?$/, options.ext);
         }
         var dest = options.rename(destBase, destPath, options);
         if (options.cwd) {
-          src = path9.join(options.cwd, src);
+          src = path10.join(options.cwd, src);
         }
         dest = dest.replace(pathSeparatorRe, "/");
         src = src.replace(pathSeparatorRe, "/");
@@ -108232,7 +108232,7 @@ var require_file3 = __commonJS({
 var require_archiver_utils = __commonJS({
   "node_modules/archiver-utils/index.js"(exports2, module) {
     var fs8 = require_graceful_fs();
-    var path9 = __require("path");
+    var path10 = __require("path");
     var isStream = require_is_stream2();
     var lazystream = require_lazystream();
     var normalizePath = require_normalize_path();
@@ -108320,11 +108320,11 @@ var require_archiver_utils = __commonJS({
           if (!file) {
             return callback(null, results);
           }
-          filepath = path9.join(dirpath, file);
+          filepath = path10.join(dirpath, file);
           fs8.stat(filepath, function(err2, stats) {
             results.push({
               path: filepath,
-              relative: path9.relative(base, filepath).replace(/\\/g, "/"),
+              relative: path10.relative(base, filepath).replace(/\\/g, "/"),
               stats
             });
             if (stats && stats.isDirectory()) {
@@ -108506,8 +108506,8 @@ var require_inspect2 = __commonJS({
   "node_modules/archiver/node_modules/readable-stream/lib/ours/util/inspect.js"(exports2, module) {
     "use strict";
     module.exports = {
-      format(format3, ...args) {
-        return format3.replace(/%([sdifj])/g, function(...[_unused, type]) {
+      format(format4, ...args) {
+        return format4.replace(/%([sdifj])/g, function(...[_unused, type]) {
           const replacement = args.shift();
           if (type === "f") {
             return replacement.toFixed(6);
@@ -108556,7 +108556,7 @@ var require_inspect2 = __commonJS({
 var require_errors6 = __commonJS({
   "node_modules/archiver/node_modules/readable-stream/lib/ours/errors.js"(exports2, module) {
     "use strict";
-    var { format: format3, inspect: inspect2 } = require_inspect2();
+    var { format: format4, inspect: inspect2 } = require_inspect2();
     var { AggregateError: CustomAggregateError } = require_primordials2();
     var AggregateError2 = globalThis.AggregateError || CustomAggregateError;
     var kIsNodeError = /* @__PURE__ */ Symbol("kIsNodeError");
@@ -108606,7 +108606,7 @@ var require_errors6 = __commonJS({
       if (args.length === 0) {
         return msg;
       }
-      return format3(msg, ...args);
+      return format4(msg, ...args);
     }
     function E(code, message, Base) {
       if (!Base) {
@@ -108875,7 +108875,7 @@ var require_util11 = __commonJS({
   "node_modules/archiver/node_modules/readable-stream/lib/ours/util.js"(exports2, module) {
     "use strict";
     var bufferModule = __require("buffer");
-    var { format: format3, inspect: inspect2 } = require_inspect2();
+    var { format: format4, inspect: inspect2 } = require_inspect2();
     var {
       codes: { ERR_INVALID_ARG_TYPE }
     } = require_errors6();
@@ -108940,7 +108940,7 @@ var require_util11 = __commonJS({
         return function() {
         };
       },
-      format: format3,
+      format: format4,
       inspect: inspect2,
       types: {
         isAsyncFunction(fn) {
@@ -114169,19 +114169,19 @@ var require_core = __commonJS({
     var fs8 = __require("fs");
     var glob = require_readdir_glob();
     var async = require_async();
-    var path9 = __require("path");
+    var path10 = __require("path");
     var util3 = require_archiver_utils();
     var inherits = __require("util").inherits;
     var ArchiverError = require_error();
     var Transform3 = require_ours2().Transform;
     var win32 = process.platform === "win32";
-    var Archiver = function(format3, options) {
+    var Archiver = function(format4, options) {
       if (!(this instanceof Archiver)) {
-        return new Archiver(format3, options);
+        return new Archiver(format4, options);
       }
-      if (typeof format3 !== "string") {
-        options = format3;
-        format3 = "zip";
+      if (typeof format4 !== "string") {
+        options = format4;
+        format4 = "zip";
       }
       options = this.options = util3.defaults(options, {
         highWaterMark: 1024 * 1024,
@@ -114445,9 +114445,9 @@ var require_core = __commonJS({
         task.source = Buffer.concat([]);
       } else if (stats.isSymbolicLink() && this._moduleSupports("symlink")) {
         var linkPath = fs8.readlinkSync(task.filepath);
-        var dirName = path9.dirname(task.filepath);
+        var dirName = path10.dirname(task.filepath);
         task.data.type = "symlink";
-        task.data.linkname = path9.relative(dirName, path9.resolve(dirName, linkPath));
+        task.data.linkname = path10.relative(dirName, path10.resolve(dirName, linkPath));
         task.data.sourceType = "buffer";
         task.source = Buffer.concat([]);
       } else {
@@ -114634,12 +114634,12 @@ var require_core = __commonJS({
         });
       });
     };
-    Archiver.prototype.setFormat = function(format3) {
+    Archiver.prototype.setFormat = function(format4) {
       if (this._format) {
         this.emit("error", new ArchiverError("FORMATSET"));
         return this;
       }
-      this._format = format3;
+      this._format = format4;
       return this;
     };
     Archiver.prototype.setModule = function(module2) {
@@ -115290,8 +115290,8 @@ var require_inspect3 = __commonJS({
   "node_modules/compress-commons/node_modules/readable-stream/lib/ours/util/inspect.js"(exports2, module) {
     "use strict";
     module.exports = {
-      format(format3, ...args) {
-        return format3.replace(/%([sdifj])/g, function(...[_unused, type]) {
+      format(format4, ...args) {
+        return format4.replace(/%([sdifj])/g, function(...[_unused, type]) {
           const replacement = args.shift();
           if (type === "f") {
             return replacement.toFixed(6);
@@ -115340,7 +115340,7 @@ var require_inspect3 = __commonJS({
 var require_errors7 = __commonJS({
   "node_modules/compress-commons/node_modules/readable-stream/lib/ours/errors.js"(exports2, module) {
     "use strict";
-    var { format: format3, inspect: inspect2 } = require_inspect3();
+    var { format: format4, inspect: inspect2 } = require_inspect3();
     var { AggregateError: CustomAggregateError } = require_primordials3();
     var AggregateError2 = globalThis.AggregateError || CustomAggregateError;
     var kIsNodeError = /* @__PURE__ */ Symbol("kIsNodeError");
@@ -115390,7 +115390,7 @@ var require_errors7 = __commonJS({
       if (args.length === 0) {
         return msg;
       }
-      return format3(msg, ...args);
+      return format4(msg, ...args);
     }
     function E(code, message, Base) {
       if (!Base) {
@@ -115659,7 +115659,7 @@ var require_util13 = __commonJS({
   "node_modules/compress-commons/node_modules/readable-stream/lib/ours/util.js"(exports2, module) {
     "use strict";
     var bufferModule = __require("buffer");
-    var { format: format3, inspect: inspect2 } = require_inspect3();
+    var { format: format4, inspect: inspect2 } = require_inspect3();
     var {
       codes: { ERR_INVALID_ARG_TYPE }
     } = require_errors7();
@@ -115724,7 +115724,7 @@ var require_util13 = __commonJS({
         return function() {
         };
       },
-      format: format3,
+      format: format4,
       inspect: inspect2,
       types: {
         isAsyncFunction(fn) {
@@ -121281,8 +121281,8 @@ var require_inspect4 = __commonJS({
   "node_modules/crc32-stream/node_modules/readable-stream/lib/ours/util/inspect.js"(exports2, module) {
     "use strict";
     module.exports = {
-      format(format3, ...args) {
-        return format3.replace(/%([sdifj])/g, function(...[_unused, type]) {
+      format(format4, ...args) {
+        return format4.replace(/%([sdifj])/g, function(...[_unused, type]) {
           const replacement = args.shift();
           if (type === "f") {
             return replacement.toFixed(6);
@@ -121331,7 +121331,7 @@ var require_inspect4 = __commonJS({
 var require_errors8 = __commonJS({
   "node_modules/crc32-stream/node_modules/readable-stream/lib/ours/errors.js"(exports2, module) {
     "use strict";
-    var { format: format3, inspect: inspect2 } = require_inspect4();
+    var { format: format4, inspect: inspect2 } = require_inspect4();
     var { AggregateError: CustomAggregateError } = require_primordials4();
     var AggregateError2 = globalThis.AggregateError || CustomAggregateError;
     var kIsNodeError = /* @__PURE__ */ Symbol("kIsNodeError");
@@ -121381,7 +121381,7 @@ var require_errors8 = __commonJS({
       if (args.length === 0) {
         return msg;
       }
-      return format3(msg, ...args);
+      return format4(msg, ...args);
     }
     function E(code, message, Base) {
       if (!Base) {
@@ -121650,7 +121650,7 @@ var require_util15 = __commonJS({
   "node_modules/crc32-stream/node_modules/readable-stream/lib/ours/util.js"(exports2, module) {
     "use strict";
     var bufferModule = __require("buffer");
-    var { format: format3, inspect: inspect2 } = require_inspect4();
+    var { format: format4, inspect: inspect2 } = require_inspect4();
     var {
       codes: { ERR_INVALID_ARG_TYPE }
     } = require_errors8();
@@ -121715,7 +121715,7 @@ var require_util15 = __commonJS({
         return function() {
         };
       },
-      format: format3,
+      format: format4,
       inspect: inspect2,
       types: {
         isAsyncFunction(fn) {
@@ -130359,33 +130359,33 @@ var require_archiver = __commonJS({
   "node_modules/archiver/index.js"(exports2, module) {
     var Archiver = require_core();
     var formats = {};
-    var vending = function(format3, options) {
-      return vending.create(format3, options);
+    var vending = function(format4, options) {
+      return vending.create(format4, options);
     };
-    vending.create = function(format3, options) {
-      if (formats[format3]) {
-        var instance = new Archiver(format3, options);
-        instance.setFormat(format3);
-        instance.setModule(new formats[format3](options));
+    vending.create = function(format4, options) {
+      if (formats[format4]) {
+        var instance = new Archiver(format4, options);
+        instance.setFormat(format4);
+        instance.setModule(new formats[format4](options));
         return instance;
       } else {
-        throw new Error("create(" + format3 + "): format not registered");
+        throw new Error("create(" + format4 + "): format not registered");
       }
     };
-    vending.registerFormat = function(format3, module2) {
-      if (formats[format3]) {
-        throw new Error("register(" + format3 + "): format already registered");
+    vending.registerFormat = function(format4, module2) {
+      if (formats[format4]) {
+        throw new Error("register(" + format4 + "): format already registered");
       }
       if (typeof module2 !== "function") {
-        throw new Error("register(" + format3 + "): format module invalid");
+        throw new Error("register(" + format4 + "): format module invalid");
       }
       if (typeof module2.prototype.append !== "function" || typeof module2.prototype.finalize !== "function") {
-        throw new Error("register(" + format3 + "): format module missing methods");
+        throw new Error("register(" + format4 + "): format module missing methods");
       }
-      formats[format3] = module2;
+      formats[format4] = module2;
     };
-    vending.isRegisteredFormat = function(format3) {
-      if (formats[format3]) {
+    vending.isRegisteredFormat = function(format4) {
+      if (formats[format4]) {
         return true;
       }
       return false;
@@ -130563,9 +130563,9 @@ var init_zip = __esm({
 });
 
 // node_modules/@actions/artifact/lib/internal/upload/types.js
-import * as path6 from "path";
+import * as path7 from "path";
 function getMimeType(filePath) {
-  const ext = path6.extname(filePath).toLowerCase();
+  const ext = path7.extname(filePath).toLowerCase();
   return mimeTypes[ext] || "application/octet-stream";
 }
 var mimeTypes;
@@ -130635,7 +130635,7 @@ var init_types = __esm({
 
 // node_modules/@actions/artifact/lib/internal/upload/upload-artifact.js
 import * as fs6 from "fs";
-import * as path7 from "path";
+import * as path8 from "path";
 function uploadArtifact(name, files, rootDirectory, options) {
   return __awaiter15(this, void 0, void 0, function* () {
     let artifactFileName = `${name}.zip`;
@@ -130649,7 +130649,7 @@ function uploadArtifact(name, files, rootDirectory, options) {
       if (!fs6.existsSync(files[0])) {
         throw new FilesNotFoundError(files);
       }
-      artifactFileName = path7.basename(files[0]);
+      artifactFileName = path8.basename(files[0]);
       name = artifactFileName;
     }
     validateArtifactName(name);
@@ -130774,8 +130774,8 @@ var init_context = __esm({
           if (existsSync6(process.env.GITHUB_EVENT_PATH)) {
             this.payload = JSON.parse(readFileSync5(process.env.GITHUB_EVENT_PATH, { encoding: "utf8" }));
           } else {
-            const path9 = process.env.GITHUB_EVENT_PATH;
-            process.stdout.write(`GITHUB_EVENT_PATH ${path9} does not exist${EOL8}`);
+            const path10 = process.env.GITHUB_EVENT_PATH;
+            process.stdout.write(`GITHUB_EVENT_PATH ${path10} does not exist${EOL8}`);
           }
         }
         this.eventName = process.env.GITHUB_EVENT_NAME;
@@ -131696,14 +131696,14 @@ var require_util16 = __commonJS({
         }
         const port = url2.port != null ? url2.port : url2.protocol === "https:" ? 443 : 80;
         let origin = url2.origin != null ? url2.origin : `${url2.protocol || ""}//${url2.hostname || ""}:${port}`;
-        let path9 = url2.path != null ? url2.path : `${url2.pathname || ""}${url2.search || ""}`;
+        let path10 = url2.path != null ? url2.path : `${url2.pathname || ""}${url2.search || ""}`;
         if (origin[origin.length - 1] === "/") {
           origin = origin.slice(0, origin.length - 1);
         }
-        if (path9 && path9[0] !== "/") {
-          path9 = `/${path9}`;
+        if (path10 && path10[0] !== "/") {
+          path10 = `/${path10}`;
         }
-        return new URL(`${origin}${path9}`);
+        return new URL(`${origin}${path10}`);
       }
       if (!isHttpOrHttpsPrefixed(url2.origin || url2.protocol)) {
         throw new InvalidArgumentError("Invalid URL protocol: the URL must start with `http:` or `https:`.");
@@ -132154,39 +132154,39 @@ var require_diagnostics3 = __commonJS({
       });
       diagnosticsChannel.channel("undici:client:sendHeaders").subscribe((evt) => {
         const {
-          request: { method, path: path9, origin }
+          request: { method, path: path10, origin }
         } = evt;
-        debuglog("sending request to %s %s/%s", method, origin, path9);
+        debuglog("sending request to %s %s/%s", method, origin, path10);
       });
       diagnosticsChannel.channel("undici:request:headers").subscribe((evt) => {
         const {
-          request: { method, path: path9, origin },
+          request: { method, path: path10, origin },
           response: { statusCode }
         } = evt;
         debuglog(
           "received response to %s %s/%s - HTTP %d",
           method,
           origin,
-          path9,
+          path10,
           statusCode
         );
       });
       diagnosticsChannel.channel("undici:request:trailers").subscribe((evt) => {
         const {
-          request: { method, path: path9, origin }
+          request: { method, path: path10, origin }
         } = evt;
-        debuglog("trailers received from %s %s/%s", method, origin, path9);
+        debuglog("trailers received from %s %s/%s", method, origin, path10);
       });
       diagnosticsChannel.channel("undici:request:error").subscribe((evt) => {
         const {
-          request: { method, path: path9, origin },
+          request: { method, path: path10, origin },
           error: error2
         } = evt;
         debuglog(
           "request to %s %s/%s errored - %s",
           method,
           origin,
-          path9,
+          path10,
           error2.message
         );
       });
@@ -132235,9 +132235,9 @@ var require_diagnostics3 = __commonJS({
         });
         diagnosticsChannel.channel("undici:client:sendHeaders").subscribe((evt) => {
           const {
-            request: { method, path: path9, origin }
+            request: { method, path: path10, origin }
           } = evt;
-          debuglog("sending request to %s %s/%s", method, origin, path9);
+          debuglog("sending request to %s %s/%s", method, origin, path10);
         });
       }
       diagnosticsChannel.channel("undici:websocket:open").subscribe((evt) => {
@@ -132300,7 +132300,7 @@ var require_request3 = __commonJS({
     var kHandler = /* @__PURE__ */ Symbol("handler");
     var Request = class {
       constructor(origin, {
-        path: path9,
+        path: path10,
         method,
         body: body2,
         headers,
@@ -132315,11 +132315,11 @@ var require_request3 = __commonJS({
         expectContinue,
         servername
       }, handler2) {
-        if (typeof path9 !== "string") {
+        if (typeof path10 !== "string") {
           throw new InvalidArgumentError("path must be a string");
-        } else if (path9[0] !== "/" && !(path9.startsWith("http://") || path9.startsWith("https://")) && method !== "CONNECT") {
+        } else if (path10[0] !== "/" && !(path10.startsWith("http://") || path10.startsWith("https://")) && method !== "CONNECT") {
           throw new InvalidArgumentError("path must be an absolute URL or start with a slash");
-        } else if (invalidPathRegex.test(path9)) {
+        } else if (invalidPathRegex.test(path10)) {
           throw new InvalidArgumentError("invalid request path");
         }
         if (typeof method !== "string") {
@@ -132385,7 +132385,7 @@ var require_request3 = __commonJS({
         this.completed = false;
         this.aborted = false;
         this.upgrade = upgrade || null;
-        this.path = query ? buildURL(path9, query) : path9;
+        this.path = query ? buildURL(path10, query) : path10;
         this.origin = origin;
         this.idempotent = idempotent == null ? method === "HEAD" || method === "GET" : idempotent;
         this.blocking = blocking == null ? false : blocking;
@@ -137078,7 +137078,7 @@ var require_client_h12 = __commonJS({
       return method !== "GET" && method !== "HEAD" && method !== "OPTIONS" && method !== "TRACE" && method !== "CONNECT";
     }
     function writeH1(client2, request2) {
-      const { method, path: path9, host, upgrade, blocking, reset } = request2;
+      const { method, path: path10, host, upgrade, blocking, reset } = request2;
       let { body: body2, headers, contentLength: contentLength2 } = request2;
       const expectsPayload = method === "PUT" || method === "POST" || method === "PATCH" || method === "QUERY" || method === "PROPFIND" || method === "PROPPATCH";
       if (util3.isFormDataLike(body2)) {
@@ -137159,7 +137159,7 @@ var require_client_h12 = __commonJS({
       if (blocking) {
         socket[kBlocking] = true;
       }
-      let header = `${method} ${path9} HTTP/1.1\r
+      let header = `${method} ${path10} HTTP/1.1\r
 `;
       if (typeof host === "string") {
         header += `host: ${host}\r
@@ -137688,7 +137688,7 @@ var require_client_h22 = __commonJS({
     }
     function writeH2(client2, request2) {
       const session = client2[kHTTP2Session];
-      const { method, path: path9, host, upgrade, expectContinue, signal, headers: reqHeaders } = request2;
+      const { method, path: path10, host, upgrade, expectContinue, signal, headers: reqHeaders } = request2;
       let { body: body2 } = request2;
       if (upgrade) {
         util3.errorRequest(client2, request2, new Error("Upgrade not supported for H2"));
@@ -137785,7 +137785,7 @@ var require_client_h22 = __commonJS({
         });
         return true;
       }
-      headers[HTTP2_HEADER_PATH] = path9;
+      headers[HTTP2_HEADER_PATH] = path10;
       headers[HTTP2_HEADER_SCHEME] = "https";
       const expectsPayload = method === "PUT" || method === "POST" || method === "PATCH";
       if (body2 && typeof body2.read === "function") {
@@ -138138,9 +138138,9 @@ var require_redirect_handler2 = __commonJS({
           return this.handler.onHeaders(statusCode, headers, resume, statusText);
         }
         const { origin, pathname, search } = util3.parseURL(new URL(this.location, this.opts.origin && new URL(this.opts.path, this.opts.origin)));
-        const path9 = search ? `${pathname}${search}` : pathname;
+        const path10 = search ? `${pathname}${search}` : pathname;
         this.opts.headers = cleanRequestHeaders(this.opts.headers, statusCode === 303, this.opts.origin !== origin);
-        this.opts.path = path9;
+        this.opts.path = path10;
         this.opts.origin = origin;
         this.opts.maxRedirections = 0;
         this.opts.query = null;
@@ -139379,10 +139379,10 @@ var require_proxy_agent2 = __commonJS({
         };
         const {
           origin,
-          path: path9 = "/",
+          path: path10 = "/",
           headers = {}
         } = opts;
-        opts.path = origin + path9;
+        opts.path = origin + path10;
         if (!("host" in headers) && !("Host" in headers)) {
           const { host } = new URL2(origin);
           headers.host = host;
@@ -141354,20 +141354,20 @@ var require_mock_utils2 = __commonJS({
       }
       return true;
     }
-    function safeUrl(path9) {
-      if (typeof path9 !== "string") {
-        return path9;
+    function safeUrl(path10) {
+      if (typeof path10 !== "string") {
+        return path10;
       }
-      const pathSegments = path9.split("?");
+      const pathSegments = path10.split("?");
       if (pathSegments.length !== 2) {
-        return path9;
+        return path10;
       }
       const qp = new URLSearchParams(pathSegments.pop());
       qp.sort();
       return [...pathSegments, qp.toString()].join("?");
     }
-    function matchKey(mockDispatch2, { path: path9, method, body: body2, headers }) {
-      const pathMatch = matchValue(mockDispatch2.path, path9);
+    function matchKey(mockDispatch2, { path: path10, method, body: body2, headers }) {
+      const pathMatch = matchValue(mockDispatch2.path, path10);
       const methodMatch = matchValue(mockDispatch2.method, method);
       const bodyMatch = typeof mockDispatch2.body !== "undefined" ? matchValue(mockDispatch2.body, body2) : true;
       const headersMatch = matchHeaders(mockDispatch2, headers);
@@ -141389,7 +141389,7 @@ var require_mock_utils2 = __commonJS({
     function getMockDispatch(mockDispatches, key) {
       const basePath = key.query ? buildURL(key.path, key.query) : key.path;
       const resolvedPath = typeof basePath === "string" ? safeUrl(basePath) : basePath;
-      let matchedMockDispatches = mockDispatches.filter(({ consumed }) => !consumed).filter(({ path: path9 }) => matchValue(safeUrl(path9), resolvedPath));
+      let matchedMockDispatches = mockDispatches.filter(({ consumed }) => !consumed).filter(({ path: path10 }) => matchValue(safeUrl(path10), resolvedPath));
       if (matchedMockDispatches.length === 0) {
         throw new MockNotMatchedError(`Mock dispatch not matched for path '${resolvedPath}'`);
       }
@@ -141427,9 +141427,9 @@ var require_mock_utils2 = __commonJS({
       }
     }
     function buildKey(opts) {
-      const { path: path9, method, body: body2, headers, query } = opts;
+      const { path: path10, method, body: body2, headers, query } = opts;
       return {
-        path: path9,
+        path: path10,
         method,
         body: body2,
         headers,
@@ -141892,10 +141892,10 @@ var require_pending_interceptors_formatter2 = __commonJS({
       }
       format(pendingInterceptors) {
         const withPrettyHeaders = pendingInterceptors.map(
-          ({ method, path: path9, data: { statusCode }, persist, times, timesInvoked, origin }) => ({
+          ({ method, path: path10, data: { statusCode }, persist, times, timesInvoked, origin }) => ({
             Method: method,
             Origin: origin,
-            Path: path9,
+            Path: path10,
             "Status code": statusCode,
             Persistent: persist ? PERSISTENT : NOT_PERSISTENT,
             Invocations: timesInvoked,
@@ -146774,9 +146774,9 @@ var require_util21 = __commonJS({
         }
       }
     }
-    function validateCookiePath(path9) {
-      for (let i = 0; i < path9.length; ++i) {
-        const code = path9.charCodeAt(i);
+    function validateCookiePath(path10) {
+      for (let i = 0; i < path10.length; ++i) {
+        const code = path10.charCodeAt(i);
         if (code < 32 || // exclude CTLs (0-31)
         code > 126 || // exclude DEL and non-ascii
         code === 59) {
@@ -149696,11 +149696,11 @@ var require_undici2 = __commonJS({
           if (typeof opts.path !== "string") {
             throw new InvalidArgumentError("invalid opts.path");
           }
-          let path9 = opts.path;
+          let path10 = opts.path;
           if (!opts.path.startsWith("/")) {
-            path9 = `/${path9}`;
+            path10 = `/${path10}`;
           }
-          url2 = new URL(util3.parseOrigin(url2).origin + path9);
+          url2 = new URL(util3.parseOrigin(url2).origin + path10);
         } else {
           if (!opts) {
             opts = typeof url2 === "object" ? url2 : {};
@@ -157181,7 +157181,7 @@ var require_traverse = __commonJS({
       return options == null ? emptyNull : options;
     }
     function walk(root, cb) {
-      var path9 = [];
+      var path10 = [];
       var parents = [];
       var alive = true;
       var options = arguments.length > 2 ? arguments[2] : emptyNull;
@@ -157194,13 +157194,13 @@ var require_traverse = __commonJS({
         var state3 = {
           node,
           node_,
-          path: [].concat(path9),
+          path: [].concat(path10),
           parent: parents[parents.length - 1],
           parents,
-          key: path9[path9.length - 1],
+          key: path10[path10.length - 1],
           removedKeys: { __proto__: null },
-          isRoot: path9.length === 0,
-          level: path9.length,
+          isRoot: path10.length === 0,
+          level: path10.length,
           circular: null,
           update: function(x, stopHere) {
             if (!state3.isRoot && !wasSpliced(originalKey, splicedSiblings)) {
@@ -157303,7 +157303,7 @@ var require_traverse = __commonJS({
               return;
             }
             var key = shiftedKey(listedKey, splicedChildren);
-            path9[path9.length] = key;
+            path10[path10.length] = key;
             if (modifiers.pre) {
               modifiers.pre.call(state3, state3.node[key], key);
             }
@@ -157319,7 +157319,7 @@ var require_traverse = __commonJS({
             if (modifiers.post) {
               modifiers.post.call(state3, child2);
             }
-            path9.pop();
+            path10.pop();
           });
           parents.pop();
         }
@@ -158501,11 +158501,11 @@ var require_unzip_stream = __commonJS({
           return requiredLength;
         case states.CENTRAL_DIRECTORY_FILE_HEADER_SUFFIX:
           var isUtf8 = (this.parsedEntity.flags & 2048) !== 0;
-          var path9 = this._decodeString(chunk.slice(0, this.parsedEntity.fileNameLength), isUtf8);
+          var path10 = this._decodeString(chunk.slice(0, this.parsedEntity.fileNameLength), isUtf8);
           var extraDataBuffer = chunk.slice(this.parsedEntity.fileNameLength, this.parsedEntity.fileNameLength + this.parsedEntity.extraFieldLength);
           var extra = this._readExtraFields(extraDataBuffer);
           if (extra && extra.parsed && extra.parsed.path && !isUtf8) {
-            path9 = extra.parsed.path;
+            path10 = extra.parsed.path;
           }
           this.parsedEntity.extra = extra.parsed;
           var isUnix = (this.parsedEntity.versionMadeBy & 65280) >> 8 === 3;
@@ -158517,7 +158517,7 @@ var require_unzip_stream = __commonJS({
           }
           if (this.options.debug) {
             const debugObj2 = Object.assign({}, this.parsedEntity, {
-              path: path9,
+              path: path10,
               flags: "0x" + this.parsedEntity.flags.toString(16),
               unixAttrs: unixAttrs && "0" + unixAttrs.toString(8),
               isSymlink,
@@ -158954,7 +158954,7 @@ var require_parser_stream = __commonJS({
 // node_modules/mkdirp/index.js
 var require_mkdirp = __commonJS({
   "node_modules/mkdirp/index.js"(exports2, module) {
-    var path9 = __require("path");
+    var path10 = __require("path");
     var fs8 = __require("fs");
     var _0777 = parseInt("0777", 8);
     module.exports = mkdirP.mkdirp = mkdirP.mkdirP = mkdirP;
@@ -158974,7 +158974,7 @@ var require_mkdirp = __commonJS({
       var cb = f || /* istanbul ignore next */
       function() {
       };
-      p = path9.resolve(p);
+      p = path10.resolve(p);
       xfs.mkdir(p, mode, function(er) {
         if (!er) {
           made = made || p;
@@ -158982,8 +158982,8 @@ var require_mkdirp = __commonJS({
         }
         switch (er.code) {
           case "ENOENT":
-            if (path9.dirname(p) === p) return cb(er);
-            mkdirP(path9.dirname(p), opts, function(er2, made2) {
+            if (path10.dirname(p) === p) return cb(er);
+            mkdirP(path10.dirname(p), opts, function(er2, made2) {
               if (er2) cb(er2, made2);
               else mkdirP(p, opts, cb, made2);
             });
@@ -159010,14 +159010,14 @@ var require_mkdirp = __commonJS({
         mode = _0777;
       }
       if (!made) made = null;
-      p = path9.resolve(p);
+      p = path10.resolve(p);
       try {
         xfs.mkdirSync(p, mode);
         made = made || p;
       } catch (err0) {
         switch (err0.code) {
           case "ENOENT":
-            made = sync(path9.dirname(p), opts, made);
+            made = sync(path10.dirname(p), opts, made);
             sync(p, opts, made);
             break;
           // In the case of any other error, just see if there's a dir
@@ -159043,7 +159043,7 @@ var require_mkdirp = __commonJS({
 var require_extract2 = __commonJS({
   "node_modules/unzip-stream/lib/extract.js"(exports2, module) {
     var fs8 = __require("fs");
-    var path9 = __require("path");
+    var path10 = __require("path");
     var util3 = __require("util");
     var mkdirp = require_mkdirp();
     var Transform3 = __require("stream").Transform;
@@ -159085,8 +159085,8 @@ var require_extract2 = __commonJS({
     };
     Extract.prototype._processEntry = function(entry) {
       var self2 = this;
-      var destPath = path9.join(this.opts.path, entry.path);
-      var directory = entry.isDirectory ? destPath : path9.dirname(destPath);
+      var destPath = path10.join(this.opts.path, entry.path);
+      var directory = entry.isDirectory ? destPath : path10.dirname(destPath);
       this.unfinishedEntries++;
       var writeFileFn = function() {
         var pipedStream = fs8.createWriteStream(destPath);
@@ -159137,11 +159137,11 @@ import fs7 from "fs/promises";
 import * as fsSync from "fs";
 import * as crypto3 from "crypto";
 import * as stream3 from "stream";
-import * as path8 from "path";
-function exists2(path9) {
+import * as path9 from "path";
+function exists2(path10) {
   return __awaiter17(this, void 0, void 0, function* () {
     try {
-      yield fs7.access(path9);
+      yield fs7.access(path10);
       return true;
     } catch (error2) {
       if (error2.code === "ENOENT") {
@@ -159186,7 +159186,7 @@ function streamExtractExternal(url_1, directory_1) {
     const filenamePlain = contentDisposition.match(/(?<!\*)filename\s*=\s*['"]?([^;\r\n"']*)['"]?/i);
     const rawName = (filenameStar === null || filenameStar === void 0 ? void 0 : filenameStar[1]) || (filenamePlain === null || filenamePlain === void 0 ? void 0 : filenamePlain[1]);
     if (rawName) {
-      fileName = path8.basename(decodeURIComponent(rawName.trim()));
+      fileName = path9.basename(decodeURIComponent(rawName.trim()));
     }
     debug(`Content-Type: ${contentType2}, mimeType: ${mimeType}, urlEndsWithZip: ${urlEndsWithZip}, isZip: ${isZip}, skipDecompress: ${skipDecompress}`);
     debug(`Content-Disposition: ${contentDisposition}, fileName: ${fileName}`);
@@ -159221,7 +159221,7 @@ function streamExtractExternal(url_1, directory_1) {
       if (isZip && !skipDecompress) {
         passThrough.pipe(import_unzip_stream.default.Extract({ path: directory })).on("close", onClose).on("error", onError);
       } else {
-        const filePath = path8.join(directory, fileName);
+        const filePath = path9.join(directory, fileName);
         const writeStream = fsSync.createWriteStream(filePath);
         info(`Downloading raw file (non-zip) to: ${filePath}`);
         passThrough.pipe(writeStream).on("close", onClose).on("error", onError);
@@ -161433,8 +161433,8 @@ function repoSlug(repository) {
   return owner && name ? `${owner}/${name}`.toLowerCase() : null;
 }
 function workflowFile(env) {
-  const [path9 = ""] = (env.GITHUB_WORKFLOW_REF ?? "").split("@");
-  return basename(path9) || "release.yml";
+  const [path10 = ""] = (env.GITHUB_WORKFLOW_REF ?? "").split("@");
+  return basename(path10) || "release.yml";
 }
 function findUnpinnedActions(text, file) {
   const found = [];
@@ -162054,11 +162054,62 @@ __export(dist_exports, {
   CheckRunTransport: () => CheckRunTransport,
   GroupBenchmark: () => GroupBenchmark,
   MAX_ANNOTATIONS_PER_REQUEST: () => MAX_ANNOTATIONS_PER_REQUEST,
+  callSiteLocation: () => callSiteLocation,
+  findCallSite: () => findCallSite,
   levelFromEnv: () => levelFromEnv,
   targetFromEnv: () => targetFromEnv,
   toAnnotation: () => toAnnotation
 });
 __reExport(dist_exports, __toESM(require_dist(), 1));
+
+// node_modules/@awalsh128/winston-github-actions/dist/call-site.js
+var import_triple_beam = __toESM(require_triple_beam(), 1);
+var winston = __toESM(require_winston(), 1);
+import path6 from "node:path";
+import { fileURLToPath as fileURLToPath2 } from "node:url";
+var INTERNAL_FRAME = /[\\/]node_modules[\\/]|[\\/]winston-(host|github-actions)[\\/](src|dist)[\\/]|^node:/;
+var FRAME = /^\s*at (?:.*? \()?(.+?):(\d+):(\d+)\)?$/;
+function findCallSite(options = {}) {
+  const workspace = options.workspace ?? process.env.GITHUB_WORKSPACE;
+  if (!workspace) {
+    return void 0;
+  }
+  let stack = options.stack;
+  if (stack === void 0) {
+    const limit = Error.stackTraceLimit;
+    Error.stackTraceLimit = 50;
+    stack = new Error().stack ?? "";
+    Error.stackTraceLimit = limit;
+  }
+  for (const text of stack.split("\n")) {
+    const match = FRAME.exec(text);
+    if (!match) {
+      continue;
+    }
+    const [, file, line, column] = match;
+    const absolute = file.startsWith("file://") ? fileURLToPath2(file) : file;
+    if (INTERNAL_FRAME.test(absolute)) {
+      continue;
+    }
+    const relative2 = path6.relative(workspace, absolute);
+    if (relative2 === "" || relative2.startsWith("..") || path6.isAbsolute(relative2)) {
+      return void 0;
+    }
+    return { path: relative2.split(path6.sep).join("/"), line: Number(line), column: Number(column) };
+  }
+  return void 0;
+}
+var callSiteLocation = winston.format((info2, opts) => {
+  const options = opts ?? {};
+  const level = String(info2[import_triple_beam.LEVEL] ?? info2.level);
+  if (info2.location === void 0 && (level === "error" || level === "warn")) {
+    const location = findCallSite(options);
+    if (location) {
+      info2.location = location;
+    }
+  }
+  return info2;
+});
 
 // node_modules/@awalsh128/winston-github-actions/dist/logger.js
 var import_winston_host2 = __toESM(require_dist(), 1);
@@ -162067,8 +162118,8 @@ init_core();
 // node_modules/@awalsh128/winston-github-actions/dist/transport.js
 init_core();
 var import_winston_host = __toESM(require_dist(), 1);
-var import_triple_beam = __toESM(require_triple_beam(), 1);
-var winston = __toESM(require_winston(), 1);
+var import_triple_beam2 = __toESM(require_triple_beam(), 1);
+var winston2 = __toESM(require_winston(), 1);
 var import_winston_transport = __toESM(require_winston_transport(), 1);
 function toAnnotation(location) {
   if (!location) {
@@ -162104,15 +162155,18 @@ function commandFor(level) {
 var ActionsTransport = class extends import_winston_transport.default {
   core;
   constructor(opts = {}) {
-    super({ ...opts, format: opts.format ?? winston.format.printf(import_winston_host.plainFormat) });
+    super({ ...opts, format: opts.format ?? winston2.format.printf(import_winston_host.plainFormat) });
     this.core = opts.core ?? core_exports;
   }
   log(info2, next) {
     setImmediate(() => this.emit("logged", info2));
-    const message = String(info2[import_triple_beam.MESSAGE] ?? info2.message ?? "");
-    const command = commandFor(String(info2[import_triple_beam.LEVEL] ?? info2.level ?? "info"));
+    const message = String(info2[import_triple_beam2.MESSAGE] ?? info2.message ?? "");
+    const level = String(info2[import_triple_beam2.LEVEL] ?? info2.level ?? "info");
+    const command = commandFor(level);
     if (command === "error" || command === "warning") {
       this.core[command](message, toAnnotation((0, import_winston_host.getLocation)(info2)));
+    } else if (level === "info" && info2.notice === true && this.core.notice) {
+      this.core.notice(message, toAnnotation((0, import_winston_host.getLocation)(info2)));
     } else {
       this.core[command](message);
     }
@@ -162152,11 +162206,14 @@ var ActionsLogger = class extends import_winston_host2.HostLogger {
   constructor(options = {}) {
     const core = options.core ?? core_exports;
     const host = {
-      createTransport: (format3) => new ActionsTransport({ core, format: format3 }),
+      createTransport: (format4) => new ActionsTransport({ core, format: format4 }),
       getLevel: () => levelFromEnv(core, options.env)
     };
     super(host, { format: options.format ?? import_winston_host2.plainFormat, transports: options.transports });
     this.core = core;
+    if (options.discoverLocation) {
+      this.format = callSiteLocation({ workspace: (options.env ?? process.env).GITHUB_WORKSPACE });
+    }
   }
   /**
    * Starts a log group and a stopwatch. Dispose it, such as with `using`, to end the group and log
@@ -162195,8 +162252,8 @@ var ActionsLogger = class extends import_winston_host2.HostLogger {
 
 // node_modules/@awalsh128/winston-github-actions/dist/check-run.js
 var import_winston_host3 = __toESM(require_dist(), 1);
-var import_triple_beam2 = __toESM(require_triple_beam(), 1);
-var winston2 = __toESM(require_winston(), 1);
+var import_triple_beam3 = __toESM(require_triple_beam(), 1);
+var winston3 = __toESM(require_winston(), 1);
 var import_winston_transport2 = __toESM(require_winston_transport(), 1);
 
 // node_modules/@awalsh128/winston-github-actions/dist/check-target.js
@@ -162220,6 +162277,18 @@ function targetFromEnv(env = process.env) {
 
 // node_modules/@awalsh128/winston-github-actions/dist/check-run.js
 var MAX_ANNOTATIONS_PER_REQUEST = 50;
+function annotationLevelOf(info2) {
+  switch (String(info2[import_triple_beam3.LEVEL] ?? info2.level)) {
+    case "error":
+      return "failure";
+    case "warn":
+      return "warning";
+    case "info":
+      return info2.notice === true ? "notice" : void 0;
+    default:
+      return void 0;
+  }
+}
 var CheckRunTransport = class extends import_winston_transport2.default {
   octokit;
   target;
@@ -162227,7 +162296,7 @@ var CheckRunTransport = class extends import_winston_transport2.default {
   conclusion;
   annotations = [];
   constructor(opts) {
-    super({ format: winston2.format.printf(import_winston_host3.plainFormat), ...opts });
+    super({ ...opts, format: opts.format ?? winston3.format.printf(import_winston_host3.plainFormat) });
     this.octokit = opts.octokit;
     this.target = opts.target ?? targetFromEnv();
     this.name = opts.name ?? "Log annotations";
@@ -162239,17 +162308,17 @@ var CheckRunTransport = class extends import_winston_transport2.default {
   }
   log(info2, next) {
     setImmediate(() => this.emit("logged", info2));
-    const level = String(info2[import_triple_beam2.LEVEL] ?? info2.level);
+    const annotationLevel = annotationLevelOf(info2);
     const location = (0, import_winston_host3.getLocation)(info2);
-    if (location && (level === "error" || level === "warn")) {
+    if (location && annotationLevel) {
       const line = location.line ?? 1;
       const endLine = location.endLine ?? line;
       const annotation = {
         path: location.path,
         start_line: line,
         end_line: endLine,
-        annotation_level: level === "error" ? "failure" : "warning",
-        message: String(info2[import_triple_beam2.MESSAGE] ?? info2.message ?? "")
+        annotation_level: annotationLevel,
+        message: String(info2[import_triple_beam3.MESSAGE] ?? info2.message ?? "")
       };
       const singleLine = endLine === line;
       if (location.column !== void 0 && singleLine) {
@@ -162272,10 +162341,16 @@ var CheckRunTransport = class extends import_winston_transport2.default {
     if (annotations.length === 0) {
       return void 0;
     }
-    const errors = annotations.filter((a) => a.annotation_level === "failure").length;
+    const count = (level) => annotations.filter((a) => a.annotation_level === level).length;
+    const notices = count("notice");
+    const counts = [`${count("failure")} error(s)`, `${count("warning")} warning(s)`];
+    if (notices > 0) {
+      counts.push(`${notices} notice(s)`);
+    }
+    const summary2 = `${new Intl.ListFormat("en-US").format(counts)} were logged.`;
     const output = (batch) => ({
       title: this.name,
-      summary: `${errors} error(s) and ${annotations.length - errors} warning(s) were logged.`,
+      summary: summary2,
       annotations: batch
     });
     const { owner, repo, sha } = this.target;
@@ -162355,10 +162430,10 @@ var uploadArtifact2 = async (name, file, directory) => {
 // src/release.ts
 import { spawnSync } from "node:child_process";
 import { dirname as dirname4, join as join8 } from "node:path";
-import { fileURLToPath as fileURLToPath2 } from "node:url";
+import { fileURLToPath as fileURLToPath3 } from "node:url";
 var BUMPS = ["auto", "patch", "minor", "major"];
 function actionRoot(moduleUrl = import.meta.url) {
-  return join8(dirname4(fileURLToPath2(moduleUrl)), "..");
+  return join8(dirname4(fileURLToPath3(moduleUrl)), "..");
 }
 function readInputs(env) {
   const input = (name) => (env[`INPUT_${name.toUpperCase()}`] ?? "").trim();
