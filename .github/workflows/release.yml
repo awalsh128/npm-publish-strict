@@ -23,10 +23,6 @@ permissions: {}
 
 jobs:
   release:
-    # Releases are off unless the repository variable RELEASES_ENABLED is 'true' (Settings > Secrets and
-    # variables > Actions > Variables). Every route to a release goes through this job: a staging push,
-    # promote, and a manual run. A dry run tags and publishes nothing, so it is always allowed.
-    if: ${{ vars.RELEASES_ENABLED == 'true' || inputs.dry-run }}
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     environment: release

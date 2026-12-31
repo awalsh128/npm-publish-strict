@@ -105,9 +105,8 @@ Node, `@actions/core` or `winston` upgrade.
   (`.github/rulesets/`).
 - MUST gate every release by CI: candidates release from `ci.yml` after all jobs pass; official releases come
   only from `promote.yml`.
-- Releases tag, create a GitHub Release, and attest the bundle; they never commit. They are off unless the
-  repository variable `RELEASES_ENABLED` is `true`, which `release.yml` checks, so a merge to `staging` or a
-  promote releases nothing until it is turned on. Setup: `docs/release-setup.md`.
+- Releases tag, create a GitHub Release, and attest the bundle; they never commit. Setup:
+  `docs/release-setup.md`.
 
 ## TypeScript Style
 
